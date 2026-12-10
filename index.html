@@ -1660,11 +1660,11 @@
         <div class="lg:col-span-7 bg-[#0B192C] text-white rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <div>
-              <p class="text-[11px] font-extrabold uppercase tracking-widest text-[#38BDF8]">Geographic Span &bull; 2,500+ km Across Europe</p>
+              <p class="text-[11px] font-extrabold uppercase tracking-widest text-[#38BDF8]">Geographic Span &bull; 2 500+ km Across Europe</p>
               <p class="text-base sm:text-lg font-extrabold text-white">Iberia (2) + Balkans (9) = 11 Active Markets</p>
             </div>
             <span class="text-[11px] font-bold bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/40 px-2.5 py-0.5 rounded-full">
-              Min. +2 New Field FTEs
+              Min. +2 New Local Field Specialists
             </span>
           </div>
 
@@ -1735,7 +1735,6 @@
           </div>
 
           <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
-            <span>Current Structure: <strong class="text-white">1 Country Manager (11 Countries)</strong></span>
             <span>Proposed 2027 Addition: <strong class="text-[#38BDF8]">Min. +1 Spain &amp; +1 Serbia</strong></span>
           </div>
         </div>
@@ -2556,6 +2555,38 @@
           });
         });
       }
+
+      if (homeBtn) {
+        homeBtn.addEventListener('click', () => {
+          setNavDrawer(false);
+          goToSlide(0);
+        });
+      }
+      if (chapterTriggerBtn) {
+        chapterTriggerBtn.addEventListener('click', toggleNavDrawer);
+      }
+      if (navExpandBtn) {
+        navExpandBtn.addEventListener('click', toggleNavDrawer);
+      }
+      if (stepToggleBtn) {
+        stepToggleBtn.addEventListener('click', toggleStepMode);
+      }
+      if (mobileStepBtn) {
+        mobileStepBtn.addEventListener('click', toggleStepMode);
+      }
+      if (mobileGridBtn) {
+        mobileGridBtn.addEventListener('click', () => {
+          setNavDrawer(false);
+          openGridModal();
+        });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener('click', handlePrev);
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', handleNext);
+      }
+
       counterBtn.addEventListener('click', openGridModal);
       closeGridBtn.addEventListener('click', closeGridModal);
 
