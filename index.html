@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iberia &amp; Balkans: 2027 Action Plan â€” Baihe Medical</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            cn: ['Noto Sans SC', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060D17',
+              900: '#0B192C',
+              800: '#132642',
+            },
+            brand: {
+              blue: '#0F4C81',
+              cyan: '#38BDF8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* ==========================================================================
+       WEB SLIDES STAGE, PROGRESSIVE REVEAL & VECTOR ANIMATIONS
+       ========================================================================== */
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans SC', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Incremental Audience Reveal Steps */
+    .step-item {
+      transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .step-mode-on .step-item.step-hidden {
+      opacity: 0.14;
+      transform: translateY(8px);
+      filter: blur(1px);
+      pointer-events: none;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.72; }
+      50% { transform: scale(1.07); opacity: 1; }
+    }
+
+    @keyframes dashStream {
+      to { stroke-dashoffset: -36; }
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .svg-pulse {
+      animation: pulseRing 3.2s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .svg-dash { stroke-dasharray: 8 6; animation: dashStream 1.5s linear infinite; }
+
+    .cn-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 15px;
+      background-color: #38BDF8;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: cursorBlink 0.75s step-end infinite;
+    }
+
+    .filter-pill.active {
+      background-color: #0F4C81;
+      border-color: #0F4C81;
+      color: #FFFFFF;
+    }
+
+    .section-pill.active {
+      background-color: rgba(56, 189, 248, 0.16);
+      color: #38BDF8;
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.18) inset;
+    }
+
+    /* Smooth Expandable Chapter Ribbon Drawer */
+    .nav-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease;
+      border-top: 1px solid transparent;
+    }
+
+    .nav-drawer.open {
+      grid-template-rows: 1fr;
+      border-top-color: rgba(51, 65, 85, 0.75);
+    }
+
+    .nav-drawer-inner {
+      overflow: hidden;
+    }
+
+    /* Cursor-Proximity Edge Navigation & Presenter Laser Pointer */
+    .cursor-edge-zone {
+      position: fixed;
+      top: 3.5rem;
+      bottom: 3.25rem;
+      width: 72px;
+      z-index: 25;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .cursor-edge-zone.visible {
+      opacity: 1;
+    }
+
+    .cursor-edge-pill {
+      position: fixed;
+      pointer-events: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: rgba(11, 25, 44, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #38BDF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.28);
+      transform: translateY(-50%);
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    #laser-pointer {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFFFFF 0%, #EF4444 45%, rgba(239, 68, 68, 0) 75%);
+      box-shadow: 0 0 14px 4px rgba(239, 68, 68, 0.75);
+      pointer-events: none;
+      z-index: 60;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+
+    body.laser-active,
+    body.laser-active * {
+      cursor: none !important;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-[100dvh] lg:h-[100dvh] lg:overflow-hidden bg-slate-50 text-slate-900">
+
+  <!-- ========================================================================
+       TOP PRESENTER NAVIGATION & EXPANDABLE CHAPTER RIBBON
+       ======================================================================== -->
+  <header class="shrink-0 bg-[#0B192C]/95 backdrop-blur-md text-slate-100 border-b border-slate-800/90 z-40 shadow-lg shadow-slate-950/20">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Left: Brand + Active Chapter / Slide Breadcrumb Trigger -->
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <button id="home-btn" type="button" class="flex items-center gap-2 text-left hover:opacity-90 transition-opacity shrink-0 whitespace-nowrap" title="Go to Slide 1">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]"></span>
+          <span class="font-extrabold tracking-wider text-xs sm:text-sm text-white">BAIHE MEDICAL</span>
+        </button>
+
+        <span class="hidden sm:inline text-slate-700 shrink-0">/</span>
+
+        <!-- Clickable Current Chapter & Slide Pill (Toggles Expandable Ribbon) -->
+        <button id="chapter-trigger-btn" type="button"
+                class="hidden sm:flex items-center gap-2 min-w-0 px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-slate-700 transition-colors text-left"
+                title="Expand or Collapse Chapters (Shortcut: M)">
+          <span id="header-chapter-badge" class="text-[11px] font-extrabold uppercase tracking-wider text-[#38BDF8] whitespace-nowrap shrink-0">
+            Overview
+          </span>
+          <span class="text-slate-600 shrink-0">â€¢</span>
+          <span id="header-slide-title" class="text-xs font-medium text-slate-300 truncate max-w-[160px] md:max-w-[230px] lg:max-w-xs">
+            Cover â€¢ 2027 Action Plan
+          </span>
+          <i id="chapter-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200 shrink-0 ml-0.5"></i>
+        </button>
+      </div>
+
+      <!-- Right: Clean Single-Line Controls & Unified Slide Stepper -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Expandable Chapters Menu Button -->
+        <button id="nav-expand-btn" type="button"
+                aria-expanded="false"
+                aria-controls="nav-drawer"
+                class="px-2.5 sm:px-3 h-8 sm:h-9 rounded-lg text-xs font-bold border border-slate-700/90 bg-slate-900/90 text-slate-200 hover:border-[#38BDF8] hover:text-white transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                title="Toggle Chapter Navigation Bar (Shortcut: M)">
+          <i class="fa-solid fa-bars-staggered text-[#38BDF8] text-[11px]"></i>
+          <span>Chapters</span>
+          <i id="nav-expand-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200"></i>
+        </button>
+
+        <!-- Progressive Step Reveal Toggle (Desktop & Tablet) -->
+        <button id="step-toggle-btn" type="button"
+                class="hidden md:flex px-2.5 h-9 rounded-lg text-xs font-bold border border-slate-700/90 bg-slate-900/90 text-slate-300 hover:border-[#38BDF8] hover:text-white transition-colors items-center gap-1.5 whitespace-nowrap shrink-0"
+                title="Toggle Progressive Bullet Reveal (Shortcut: B)">
+          <i class="fa-solid fa-layer-group text-[#38BDF8] text-[11px]"></i>
+          <span>Step:</span>
+          <span id="step-mode-label" class="text-slate-400">OFF</span>
+        </button>
+
+        <!-- Step Dots Indicator (Visible when Step Mode is ON and slide has steps) -->
+        <div id="step-dots" class="hidden items-center gap-1 px-1" aria-label="Slide Step Progress"></div>
+
+        <!-- Unified Segmented Slide Stepper & Grid Counter -->
+        <div class="flex items-center bg-slate-900/95 border border-slate-700/90 rounded-lg p-0.5 shrink-0">
+          <button id="prev-btn" type="button"
+                  class="w-7 h-7 sm:w-8 sm:h-8 rounded-md text-slate-200 hover:bg-slate-800 hover:text-white disabled:opacity-35 disabled:pointer-events-none flex items-center justify-center transition-colors"
+                  aria-label="Previous Slide" title="Previous (Left Arrow)">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+
+          <button id="counter-btn" type="button"
+                  class="px-2.5 sm:px-3 h-7 sm:h-8 rounded-md hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm tracking-wide tabular-nums flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                  title="Open 21-Slide Grid Overview (Shortcut: G)">
+            <span id="page-counter">01 / 21</span>
+            <i class="fa-solid fa-grip text-[11px] text-[#38BDF8]"></i>
+          </button>
+
+          <button id="next-btn" type="button"
+                  class="px-2.5 sm:px-3 h-7 sm:h-8 rounded-md bg-[#0F4C81] hover:bg-[#165e9c] text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                  aria-label="Next Slide" title="Next (Right Arrow or Space)">
+            <span id="next-btn-label" class="hidden sm:inline">Next</span>
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Presenter Laser Pointer Toggle -->
+        <button id="laser-btn" type="button"
+                class="hidden lg:flex w-9 h-9 rounded-lg bg-slate-900/90 border border-slate-700/90 text-slate-300 hover:border-[#38BDF8] hover:text-white items-center justify-center transition-colors shrink-0"
+                aria-label="Toggle Laser Pointer" title="Presenter Laser Pointer (Shortcut: L)">
+          <i class="fa-solid fa-bullseye text-xs"></i>
+        </button>
+
+        <!-- Fullscreen Toggle -->
+        <button id="fullscreen-btn" type="button"
+                class="hidden sm:flex w-9 h-9 rounded-lg bg-slate-900/90 border border-slate-700/90 text-slate-300 hover:border-[#38BDF8] hover:text-white items-center justify-center transition-colors shrink-0"
+                aria-label="Toggle Fullscreen" title="Fullscreen (Shortcut: F)">
+          <i class="fa-solid fa-expand text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Responsive Chapter Ribbon Drawer -->
+    <div id="nav-drawer" class="nav-drawer bg-[#081220]/98">
+      <div class="nav-drawer-inner">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span class="font-bold uppercase tracking-wider text-slate-400">Jump to Presentation Chapter</span>
+            <span class="hidden sm:inline">Shortcuts: <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">M</kbd> Chapters &bull; <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">G</kbd> All 21 Slides &bull; <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">B</kbd> Step Reveal</span>
+          </div>
+
+          <nav class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" aria-label="Presentation Chapters">
+            <button type="button" data-jump="0" data-chapter-name="Overview"
+                    class="section-pill px-3 py-2 rounded-xl text-left border border-slate-800 bg-slate-900/80 hover:border-slate-600 text-slate-300 hover:text-white transition-all flex flex-col justify-between gap-0.5 whitespace-nowrap">
+              <span class="text-[10px] font-bold text-slate-400">SLIDES 01â€“02</span>
+              <span class="text-xs font-extrabold">Overview</span>
+            </button>
+
+            <button type="button" data-jump="2" data-chapter-name="2026 Results"
+                    class="section-pill px-3 py-2 rounded-xl text-left border border-slate-800 bg-slate-900/80 hover:border-slate-600 text-slate-300 hover:text-white transition-all flex flex-col justify-between gap-0.5 whitespace-nowrap">
+              <span class="text-[10px] font-bold text-slate-400">SLIDES 03â€“05</span>
+              <span class="text-xs font-extrabold">2026 Results</span>
+            </button>
+
+            <button type="button" data-jump="5" data-chapter-name="Net Units"
+                    class="section-pill px-3 py-2 rounded-xl text-left border border-slate-800 bg-slate-900/80 hover:border-slate-600 text-slate-300 hover:text-white transition-all flex flex-col justify-between gap-0.5 whitespace-nowrap">
+              <span class="text-[10px] font-bold text-slate-400">SLIDES 06â€“07</span>
+              <span class="text-xs font-extrabold">Net Units</span>
+            </button>
+
+            <button type="button" data-jump="7" data-chapter-name="Core & MDR"
+                    class="section-pill px-3 py-2 rounded-xl text-left border border-slate-800 bg-slate-900/80 hover:border-slate-600 text-slate-300 hover:text-white transition-all flex flex-col justify-between gap-0.5 whitespace-nowrap">
+              <span class="text-[10px] font-bold text-slate-400">SLIDES 08â€“13</span>
+              <span class="text-xs font-extrabold">Core &amp; MDR</span>
+            </button>
+
+            <button type="button" data-jump="13" data-chapter-name="Field Plan"
+                    class="section-pill px-3 py-2 rounded-xl text-left border border-slate-800 bg-slate-900/80 hover:border-slate-600 text-slate-300 hover:text-white transition-all flex flex-col justify-between gap-0.5 whitespace-nowrap">
+              <span class="text-[10px] font-bold text-slate-400">SLIDES 14â€“16</span>
+              <span class="text-xs font-extrabold">Field Plan</span>
+            </button>
+
+            <button type="button" data-jump="16" data-chapter-name="Territories"
+                    class="section-pill px-3 py-2 rounded-xl text-left border border-slate-800 bg-slate-900/80 hover:border-slate-600 text-slate-300 hover:text-white transition-all flex flex-col justify-between gap-0.5 whitespace-nowrap">
+              <span class="text-[10px] font-bold text-slate-400">SLIDES 17â€“19</span>
+              <span class="text-xs font-extrabold">Territories</span>
+            </button>
+
+            <button type="button" data-jump="19" data-chapter-name="2027 Forecast"
+                    class="section-pill col-span-2 sm:col-span-2 lg:col-span-1 px-3 py-2 rounded-xl text-left border border-slate-800 bg-slate-900/80 hover:border-slate-600 text-slate-300 hover:text-white transition-all flex flex-col justify-between gap-0.5 whitespace-nowrap">
+              <span class="text-[10px] font-bold text-slate-400">SLIDES 20â€“21</span>
+              <span class="text-xs font-extrabold">2027 Forecast</span>
+            </button>
+          </nav>
+
+          <!-- Mobile / Tablet Quick Presenter Controls Row -->
+          <div class="flex md:hidden items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+            <button id="mobile-step-btn" type="button"
+                    class="flex-1 py-2 px-3 rounded-lg text-xs font-bold border border-slate-700 bg-slate-900 text-slate-200 flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <i class="fa-solid fa-layer-group text-[#38BDF8]"></i>
+              <span>Step Reveal:</span>
+              <span id="mobile-step-label" class="text-slate-400">OFF</span>
+            </button>
+            <button id="mobile-grid-btn" type="button"
+                    class="flex-1 py-2 px-3 rounded-lg text-xs font-bold border border-slate-700 bg-slate-900 text-slate-200 flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <i class="fa-solid fa-grip text-[#38BDF8]"></i>
+              <span>All 21 Slides</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cursor-Proximity Edge Navigation Zones (Desktop Pointer Devices) -->
+  <div id="edge-prev-zone" class="cursor-edge-zone hidden lg:flex left-0" title="Click to go to Previous Slide">
+    <div id="edge-prev-pill" class="cursor-edge-pill left-3">
+      <i class="fa-solid fa-chevron-left text-sm"></i>
+    </div>
+  </div>
+  <div id="edge-next-zone" class="cursor-edge-zone hidden lg:flex right-0" title="Click to advance Slide / Step">
+    <div id="edge-next-pill" class="cursor-edge-pill right-3">
+      <i class="fa-solid fa-chevron-right text-sm"></i>
+    </div>
+  </div>
+  <div id="laser-pointer" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       MAIN SLIDE STAGE (21 FOCUSED WEB SLIDES)
+       ======================================================================== -->
+  <main id="slides-stage" class="flex-1 relative overflow-y-auto lg:overflow-hidden flex flex-col">
+
+    <!-- SLIDE 01: COVER -->
+    <section class="slide active flex-1 flex-col justify-between bg-[#0B192C] text-slate-100 relative overflow-hidden px-5 sm:px-12 py-8 sm:py-10"
+             data-title="Cover â€¢ 2027 Action Plan"
+             data-section="0"
+             data-cn="ç™¾åˆåŒ»ç–—ï¼ˆBaihe Medicalï¼‰ä¼Šæ¯”åˆ©äºšä¸Žå·´å°”å¹²å¤§åŒºå¹´åº¦æŠ¥å‘ŠåŠ2027å¹´è¡ŒåŠ¨è®¡åˆ’ï¼šæˆ‘ä»¬å°†åšå®šç«‹è¶³ä¸€çº¿ä¸´åºŠå­¦æœ¯æ‰§è¡Œä¸Žåˆ†é˜¶æ®µEU MDRæ–°å“ä¸Šå¸‚ï¼Œå…¨é¢æ‹“å±•è¡€ç®¡é€šè·¯ã€è¡€æ¶²å‡€åŒ–åŠä»‹å…¥å™¨æ¢°å¸‚åœºä»½é¢ã€‚">
+      <svg class="absolute right-0 top-0 w-full max-w-2xl h-full opacity-25 pointer-events-none" viewBox="0 0 620 560" preserveAspectRatio="xMaxYMid slice">
+        <circle cx="410" cy="270" r="210" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="6 6" class="svg-pulse"/>
+        <circle cx="410" cy="270" r="135" fill="none" stroke="#0F4C81" stroke-width="2"/>
+        <line x1="170" y1="330" x2="390" y2="225" stroke="#38BDF8" stroke-width="1.5" class="svg-dash"/>
+        <line x1="205" y1="380" x2="440" y2="295" stroke="#38BDF8" stroke-width="1.5" class="svg-dash"/>
+        <line x1="390" y1="225" x2="505" y2="200" stroke="#38BDF8" stroke-width="1.5"/>
+        <circle cx="170" cy="330" r="6" fill="#38BDF8" class="svg-pulse"/>
+        <circle cx="390" cy="225" r="7" fill="#38BDF8" class="svg-pulse"/>
+        <circle cx="505" cy="200" r="6" fill="#38BDF8"/>
+      </svg>
+
+      <div class="relative z-10 max-w-6xl mx-auto w-full my-auto">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="w-10 h-1 bg-[#38BDF8] rounded-full"></span>
+          <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#38BDF8]">
+            Baihe Medical â€¢
+          </span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight max-w-4xl">
+          Iberia &amp; Balkans:<br><span class="text-[#38BDF8]">2027 Action Plan</span>
+        </h1>
+
+        <p class="mt-5 text-lg sm:text-2xl text-slate-300 max-w-3xl leading-relaxed">
+          Scaling Core Vascular, Renal &amp; Interventional Access Through Field Clinical Execution and Targeted EU MDR Launches
+        </p>
+
+        <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm sm:text-base">
+          <div>
+            <p class="font-bold text-white text-lg">AndrÃ© Ferreira</p>
+            <p class="text-slate-400">Country Manager â€¢ Iberia &amp; Balkans</p>
+          </div>
+          <div class="sm:text-right">
+            <p class="font-bold text-[#38BDF8]">Annual Report &amp; 2027 Action Plan</p>
+            <p class="text-slate-400">December 2026 â€¢</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: THREE STRATEGIC PILLARS -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="Executive Overview â€¢ 2027 Pillars"
+             data-section="0"
+             data-cn="2027å¹´ä¸‰å¤§æ ¸å¿ƒå¢žé•¿æ”¯æŸ±ï¼šç¬¬ä¸€ï¼Œç¨³å›ºæ‰©å¤§CVCã€è¡€é€ã€MGè¡€æ¶²çŒæµåŠä¸€æ­¥æ³•å¼•æµå¯¼ç®¡ç­‰æˆç†Ÿä¸»åŠ›çº¿ï¼Œå®žçŽ°æ ¸å¿ƒä¸šåŠ¡+30.5%ï¼ˆ+257ä¸‡å…ƒï¼‰å¢žé•¿ï¼›ç¬¬äºŒï¼Œä¸¥å¯†æŽ¨è¿›åŠ¨è„‰å¯¼ç®¡ä¸Žå¯¼ç®¡éž˜H1ä¸Šå¸‚çˆ¬å¡ï¼Œå¹¶åŒæ­¥å¼€å±•LT HCä¸ŽPICCä¸€çº¿ä¸´åºŠè¯•ç”¨ï¼Œè“„åŠ›Q3â€“Q4æ”¾é‡ï¼›ç¬¬ä¸‰ï¼Œæ·±è€•è¥¿ç­ç‰™ã€è‘¡è„ç‰™åŠå·´å°”å¹²å¤šå›½å­¦æœ¯ä¼šè®®ä¸ŽåŒ»é™¢å®žæ“æŽ¨å¹¿ï¼Œå…¨åŠ›è¾¾æˆ1,100ä¸‡å…ƒäººæ°‘å¸ï¼ˆ160ä¸‡ç¾Žå…ƒï¼‰å¹´åº¦ç›®æ ‡ã€‚">
+      <div class="mb-6 sm:mb-8">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1.5">Executive Overview</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Three Pillars for 2027 Growth</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between hover:border-[#0F4C81] transition-colors">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81] mb-2">01 â€¢ Core Stability</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">Scale Proven Device Lines</h3>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+              Expand CVC, Hemodialysis, MG hemoperfusion, and One-Step Drainage catheters while new MDR lines ramp up.
+            </p>
+          </div>
+          <p class="mt-6 pt-4 border-t border-slate-100 text-sm font-bold text-[#0F4C81]">Target: +30.5% Core Expansion (+Â¥2.57M)</p>
+        </div>
+
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between hover:border-[#0F4C81] transition-colors">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81] mb-2">02 â€¢ Disciplined MDR Rollout</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">Arterial, Sheaths &amp; H1 Trials</h3>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+              Launch Arterial Kits and Introducer Sheaths in H1 while field-testing LT HC and PICC ahead of Q3â€“Q4 takeoff.
+            </p>
+          </div>
+          <p class="mt-6 pt-4 border-t border-slate-100 text-sm font-bold text-[#0F4C81]">Phased Wave: Dec â€™26 â†’ Jul â€™27 MDR</p>
+        </div>
+
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between hover:border-[#0F4C81] transition-colors">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81] mb-2">03 â€¢ Field Presence</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">Iberia &amp; Wider Balkans</h3>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+              Execute congresses, hands-on workshops, and local hospital activations across Spain, Portugal, Romania, Bulgaria, and neighbors.
+            </p>
+          </div>
+          <p class="mt-6 pt-4 border-t border-slate-100 text-sm font-bold text-[#0F4C81]">2027 Target: Â¥11.00M RMB (US$ 1.60M)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: 2026 HEADLINE RESULTS (10.5M & 141.90%) -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="2026 Headline Results â€¢ Â¥10.5M & 141.90%"
+             data-section="2"
+             data-cn="2026å¹´åº¦åŒºåŸŸæ ¸å¿ƒä¸šç»©é‡Œç¨‹ç¢‘ï¼šä¼Šæ¯”åˆ©äºšä¸Žå·´å°”å¹²å¤§åŒºæ€»é”€å”®é¢åœ†æ»¡è¾¾æˆ1,050ä¸‡å…ƒäººæ°‘å¸ï¼Œå¹´åº¦é”€å”®ç›®æ ‡å®ŒæˆçŽ‡é«˜è¾¾141.90%ï¼Œä»¥æ‰Žå®žä¸šç»©å¥ å®š2027å¹´æŒç»­å¢žé•¿çš„åšå®žåŸºç¡€ã€‚">
+      <div class="mb-6 sm:mb-8">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1.5">2026 Territory Milestone</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">2026 Headline Results</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
+        <div class="step-item bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 text-center shadow-sm hover:border-[#0F4C81] transition-colors">
+          <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-500 mb-3">Total 2026 Revenue</p>
+          <p class="count-up text-6xl sm:text-7xl lg:text-8xl font-extrabold text-[#0F4C81] tracking-tight"
+             data-target="10.5" data-decimals="1" data-suffix="M">
+            10.5M
+          </p>
+          <p class="mt-5 text-lg sm:text-xl font-bold text-slate-800">Sales</p>
+        </div>
+
+        <div class="step-item bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 text-center shadow-sm hover:border-[#0F4C81] transition-colors">
+          <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-500 mb-3">Target Achievement</p>
+          <p class="count-up text-6xl sm:text-7xl lg:text-8xl font-extrabold text-[#0F4C81] tracking-tight"
+             data-prefix="" data-target="141.90" data-decimals="2" data-suffix="%">
+            141.90%
+          </p>
+          <p class="mt-5 text-lg sm:text-xl font-bold text-slate-800">Completed</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: 2026 FINANCIAL PERFORMANCE BREAKDOWN -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="2026 Financial Breakdown"
+             data-section="2"
+             data-cn="2026å¹´åŒºåŸŸè´¢åŠ¡ä¸šç»©æ˜Žç»†ï¼šä¼Šæ¯”åˆ©äºšä¸Žå·´å°”å¹²åˆå¹¶å®žé™…é”€å”®é¢è¾¾10 429 620.97å…ƒäººæ°‘å¸ï¼ˆ1 518 763.84ç¾Žå…ƒï¼‰ï¼Œè¶…é¢å®Œæˆå…¬å¸735ä¸‡å…ƒå¹´åº¦ç›®æ ‡41.9%ã€‚å…¶ä¸­ï¼Œä¼Šæ¯”åˆ©äºšå¤§åŒºè´¡çŒ®552ä¸‡å…ƒäººæ°‘å¸ï¼ˆå æ¯”53%ï¼Œçº¦80.32ä¸‡ç¾Žå…ƒï¼‰ï¼Œå·´å°”å¹²å¤§åŒºè´¡çŒ®491ä¸‡å…ƒäººæ°‘å¸ï¼ˆå æ¯”47%ï¼Œçº¦71.56ä¸‡ç¾Žå…ƒï¼‰ï¼ŒåŒå¼•æ“ŽååŒå‘åŠ›ã€‚">
+      <div class="mb-6 sm:mb-8">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1.5">Regional Breakdown â€¢ Iberia + Balkans</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">2026 Financial Performance</h2>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">Exact Combined Performance</p>
+            <p class="text-3xl sm:text-4xl font-extrabold text-slate-900">Â¥10 429 620.97</p>
+            <p class="text-base sm:text-lg font-semibold text-slate-600 mt-1">US$ 1 518 763.84 â€¢ Exceeded Â¥7.35M company target by +41.9%</p>
+          </div>
+          <svg width="80" height="80" viewBox="0 0 80 80" class="shrink-0">
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#38BDF8" stroke-width="12"/>
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#0F4C81" stroke-width="12" stroke-dasharray="100 189" transform="rotate(-90 40 40)"/>
+          </svg>
+        </div>
+
+        <!-- Animated Split Bar -->
+        <div class="w-full h-6 bg-slate-200 rounded-xl overflow-hidden flex mb-8">
+          <div class="anim-bar h-full bg-[#0F4C81]" data-width="52.9%" style="width:0%;transition:width 0.9s ease;"></div>
+          <div class="anim-bar h-full bg-[#38BDF8]" data-width="47.1%" style="width:0%;transition:width 0.9s ease 0.12s;"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="step-item bg-blue-50/75 border border-blue-200 rounded-2xl p-6">
+            <p class="text-xs font-extrabold uppercase text-[#0F4C81] mb-1">Iberia Territory (53%)</p>
+            <p class="text-3xl font-extrabold text-slate-900">Â¥5.52M RMB</p>
+            <p class="text-base text-slate-700 mt-1">US$ 803 211 â€¢ Spain &amp; Portugal Full-Year Sales</p>
+          </div>
+          <div class="step-item bg-sky-50/75 border border-sky-200 rounded-2xl p-6">
+            <p class="text-xs font-extrabold uppercase text-[#0F4C81] mb-1">Balkans Territory (47%)</p>
+            <p class="text-3xl font-extrabold text-slate-900">Â¥4.91M RMB</p>
+            <p class="text-base text-slate-700 mt-1">US$ 715 553 â€¢ Multi-Country Expansion Base</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: IBERIA YOY TRAJECTORY (2023â€“2026) -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="Iberia YoY Growth (2023â€“2026)"
+             data-section="2"
+             data-cn="ä¼Šæ¯”åˆ©äºšå¤§åŒº2023â€“2026å¹´è¿žç»­å››å¹´å®žçŽ°åŒä½æ•°ç¨³å¥å¢žé•¿ï¼šå…¨å¹´é”€å”®é¢ä»Ž2023å¹´çš„200ä¸‡å…ƒäººæ°‘å¸èµ·æ­¥ï¼Œå…ˆåŽæ”€å‡è‡³2024å¹´çš„328ä¸‡å…ƒï¼ˆ+64.0%ï¼‰ä¸Ž2025å¹´çš„479ä¸‡å…ƒï¼ˆ+45.8%ï¼‰ï¼Œå¹¶åœ¨2026å¹´è¾¾åˆ°552ä¸‡å…ƒï¼ˆçº¦80.32ä¸‡ç¾Žå…ƒï¼ŒåŒæ¯”å¢žé•¿15.3%ï¼‰ï¼Œå››å¹´ç´¯è®¡å®žçŽ°2.76å€è·¨è¶Šå¼å¢žé•¿ã€‚">
+      <div class="mb-6 sm:mb-8">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1.5">Iberia Multi-Year Track Record</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Iberia YoY Growth (2023â€“2026)</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+        <div class="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-center space-y-5">
+          <div class="step-item">
+            <div class="flex justify-between text-base font-bold mb-1.5">
+              <span class="text-slate-800">2023</span>
+              <span class="text-slate-600">Â¥2.00M RMB</span>
+            </div>
+            <div class="w-full h-4 bg-slate-200 rounded-lg overflow-hidden">
+              <div class="anim-bar h-full bg-slate-500" data-width="36.2%" style="width:0%;transition:width 0.85s ease;"></div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="flex justify-between text-base font-bold mb-1.5">
+              <span class="text-slate-800">2024</span>
+              <span class="text-[#0F4C81]">Â¥3.28M RMB (+64.0% YoY)</span>
+            </div>
+            <div class="w-full h-4 bg-slate-200 rounded-lg overflow-hidden">
+              <div class="anim-bar h-full bg-[#0F4C81]" data-width="59.4%" style="width:0%;transition:width 0.85s ease 0.1s;"></div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="flex justify-between text-base font-bold mb-1.5">
+              <span class="text-slate-800">2025</span>
+              <span class="text-[#0F4C81]">Â¥4.79M RMB (+45.8% YoY)</span>
+            </div>
+            <div class="w-full h-4 bg-slate-200 rounded-lg overflow-hidden">
+              <div class="anim-bar h-full bg-[#0F4C81]" data-width="86.8%" style="width:0%;transition:width 0.85s ease 0.2s;"></div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="flex justify-between text-base font-extrabold mb-1.5">
+              <span class="text-slate-900">2026</span>
+              <span class="text-[#0F4C81]">Â¥5.52M RMB (+15.3% YoY)</span>
+            </div>
+            <div class="w-full h-4 bg-slate-200 rounded-lg overflow-hidden">
+              <div class="anim-bar h-full bg-[#38BDF8]" data-width="100%" style="width:0%;transition:width 0.85s ease 0.3s;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item lg:col-span-4 bg-[#0B192C] text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-[#38BDF8] mb-2">4-Year Expansion</p>
+            <p class="text-5xl font-extrabold text-white mb-2">2.76Ã—</p>
+            <p class="text-base text-slate-300 leading-relaxed">
+              Iberia grew from <strong>Â¥2.00M</strong> in 2023 to <strong>Â¥5.52M (US$ 803.2k)</strong> through Dec 2026.
+            </p>
+          </div>
+          <div class="pt-5 border-t border-slate-800 text-sm text-slate-300">
+            Four consecutive years of double-digit expansion across Spain and Portugal.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: 2026 NET UNITS SOLD -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-5 sm:py-6"
+             data-title="2026 Net Units Sold"
+             data-section="5"
+             data-cn="2026å¹´å„äº§å“çº¿å‡€å‡ºè´§é‡æ€»è®¡çº¦1 266 000ä»¶ï¼šå…¶ä¸­è¾“æ¶²åŠé™è„‰é€šè·¯621 000ä»¶ï¼ˆ49.1%ï¼‰ã€è¡€æ¶²é€æžä¸Žå‡€åŒ–293 000ä»¶ï¼ˆ23.2%ï¼‰ã€æ³Œå°¿ç¡…èƒ¶å¯¼å°¿ç®¡292 000ä»¶ï¼ˆ23.1%ï¼‰ã€ä¸­å¿ƒé™è„‰å¯¼ç®¡44 000å¥—ï¼ˆ3.5%ï¼‰ã€IBPåŽ‹åŠ›ä¼ æ„Ÿå™¨9 000å¥—ï¼ˆ0.7%ï¼‰ã€å¼•æµå¯¼ç®¡5 000å¥—ï¼ˆ0.4%ï¼‰ï¼Œä»¥åŠä»‹å…¥é…ä»¶1 500ä»¶ä¸Žè‚ å†…è¥å…»200ä»¶ï¼Œå°½æ˜¾å¼ºå¤§çš„ä¸´åºŠè§„æ¨¡åŸºç¡€ã€‚">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+        <div>
+          <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1">2026 Shipped Volume â€¢ Net Units</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">2026 Net Units Sold by Device Family</h2>
+        </div>
+        <div id="units-filter-bar" class="flex flex-wrap gap-2">
+          <button class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700" data-filter="all" type="button">All Families (8)</button>
+          <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700" data-filter="volume" type="button">High-Volume Core</button>
+          <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700" data-filter="clinical" type="button">Vascular &amp; Interventional</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <table id="net-units-table" class="w-full text-left border-collapse min-w-[580px]">
+          <thead>
+            <tr class="bg-[#0F4C81] text-white">
+              <th class="py-2.5 px-5 text-sm font-bold">Device Family</th>
+              <th class="py-2.5 px-5 text-sm font-bold text-right">Net Units Sold</th>
+              <th class="py-2.5 px-5 text-sm font-bold w-64 sm:w-80">Volume Share</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm">
+            <tr data-cat="volume" class="hover:bg-slate-50">
+              <td class="py-2 px-5 font-semibold text-slate-900">Infusion Therapy &amp; IV Access</td>
+              <td class="py-2 px-5 font-extrabold text-slate-900 text-right">621 000</td>
+              <td class="py-2 px-5 font-bold text-[#0F4C81]">
+                <div class="flex items-center gap-3">
+                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden"><div class="anim-bar h-full bg-[#0F4C81]" data-width="49.1%" style="width:0%;transition:width 0.8s ease;"></div></div>
+                  <span class="w-12 text-right">49.1%</span>
+                </div>
+              </td>
+            </tr>
+            <tr data-cat="volume" class="bg-slate-50/70 hover:bg-slate-100/70">
+              <td class="py-2 px-5 font-semibold text-slate-900">Hemodialysis &amp; Blood Purification</td>
+              <td class="py-2 px-5 font-extrabold text-slate-900 text-right">293 000</td>
+              <td class="py-2 px-5 font-bold text-[#0F4C81]">
+                <div class="flex items-center gap-3">
+                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden"><div class="anim-bar h-full bg-[#38BDF8]" data-width="23.2%" style="width:0%;transition:width 0.8s ease 0.05s;"></div></div>
+                  <span class="w-12 text-right">23.2%</span>
+                </div>
+              </td>
+            </tr>
+            <tr data-cat="volume" class="hover:bg-slate-50">
+              <td class="py-2 px-5 font-semibold text-slate-900">Urology (Silicone Foley &amp; Stents)</td>
+              <td class="py-2 px-5 font-extrabold text-slate-900 text-right">292 000</td>
+              <td class="py-2 px-5 font-bold text-[#0F4C81]">
+                <div class="flex items-center gap-3">
+                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden"><div class="anim-bar h-full bg-[#38BDF8]" data-width="23.1%" style="width:0%;transition:width 0.8s ease 0.1s;"></div></div>
+                  <span class="w-12 text-right">23.1%</span>
+                </div>
+              </td>
+            </tr>
+            <tr data-cat="clinical" class="bg-slate-50/70 hover:bg-slate-100/70">
+              <td class="py-2 px-5 font-semibold text-slate-900">Central Venous Catheters (CVC)</td>
+              <td class="py-2 px-5 font-extrabold text-slate-900 text-right">44 000</td>
+              <td class="py-2 px-5 font-bold text-[#0F4C81]">
+                <div class="flex items-center gap-3">
+                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden"><div class="anim-bar h-full bg-[#0F4C81]" data-width="7%" style="width:0%;transition:width 0.8s ease 0.15s;"></div></div>
+                  <span class="w-12 text-right">3.5%</span>
+                </div>
+              </td>
+            </tr>
+            <tr data-cat="clinical" class="hover:bg-slate-50">
+              <td class="py-2 px-5 font-semibold text-slate-900">IBP Monitoring</td>
+              <td class="py-2 px-5 font-extrabold text-slate-900 text-right">9 000</td>
+              <td class="py-2 px-5 font-semibold text-slate-600">
+                <div class="flex items-center gap-3">
+                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden"><div class="anim-bar h-full bg-slate-500" data-width="3%" style="width:0%;transition:width 0.8s ease 0.2s;"></div></div>
+                  <span class="w-12 text-right">0.7%</span>
+                </div>
+              </td>
+            </tr>
+            <tr data-cat="clinical" class="bg-slate-50/70 hover:bg-slate-100/70">
+              <td class="py-2 px-5 font-semibold text-slate-900">Drainage Catheters</td>
+              <td class="py-2 px-5 font-extrabold text-slate-900 text-right">5 000</td>
+              <td class="py-2 px-5 font-semibold text-slate-600">
+                <div class="flex items-center gap-3">
+                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden"><div class="anim-bar h-full bg-slate-500" data-width="2%" style="width:0%;transition:width 0.8s ease 0.25s;"></div></div>
+                  <span class="w-12 text-right">0.4%</span>
+                </div>
+              </td>
+            </tr>
+            <tr data-cat="clinical" class="hover:bg-slate-50">
+              <td class="py-2 px-5 font-semibold text-slate-900">Interventional Accessories (Guidewires &amp; Dilators)</td>
+              <td class="py-2 px-5 font-extrabold text-slate-900 text-right">1 500</td>
+              <td class="py-2 px-5 font-semibold text-slate-600">
+                <div class="flex items-center gap-3">
+                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden"><div class="anim-bar h-full bg-slate-500" data-width="1.2%" style="width:0%;transition:width 0.8s ease 0.3s;"></div></div>
+                  <span class="w-12 text-right">0.1%</span>
+                </div>
+              </td>
+            </tr>
+            <tr data-cat="volume" class="bg-slate-50/70 hover:bg-slate-100/70">
+              <td class="py-2 px-5 font-semibold text-slate-900">Enteral Nutrition</td>
+              <td class="py-2 px-5 font-extrabold text-slate-900 text-right">200</td>
+              <td class="py-2 px-5 font-semibold text-slate-600">
+                <div class="flex items-center gap-3">
+                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden"><div class="anim-bar h-full bg-slate-500" data-width="0.6%" style="width:0%;transition:width 0.8s ease 0.35s;"></div></div>
+                  <span class="w-12 text-right">0.02%</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="bg-slate-900 text-white font-extrabold text-sm sm:text-base">
+              <td class="py-2.5 px-5">Total Net Units</td>
+              <td class="py-2.5 px-5 text-[#38BDF8] text-right">~1 266 000</td>
+              <td class="py-2.5 px-5 text-right">100.0%</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: INSTALLED HOSPITAL BASE -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="Installed Hospital Base"
+             data-section="5"
+             data-cn="ä¸´åºŠè£…æœºåŸºç¡€ä¼˜åŠ¿ï¼šä¸‰å¤§é«˜å‘¨è½¬ä¸»åŠ›è€—æå æ€»å‡ºè´§é‡çš„95.4%ï¼Œä¸ºæˆ‘ä»¬ç¨³å›ºé”å®šäº†åŒ»é™¢ä¾›åº”å•†ä»£ç ä¸Žç‰©æµé…é€ä¿¡ä»»ï¼›åŒæ—¶ï¼Œ44 000å¥—CVCã€13 000å¥—ä¸´åºŠè¡€é€åŒ…åŠ14 000å¥—IBPä¼ æ„Ÿå™¨ä¸Žå¼•æµå¯¼ç®¡æž„æˆçš„ä¸“ç§‘å­˜é‡ï¼Œå°†ç›´æŽ¥è½¬åŒ–ä¸º2027å¹´åŠ¨è„‰å¯¼ç®¡å¥—ä»¶ä¸Žå¯¼ç®¡éž˜é«˜æ•ˆäº¤å‰é”€å”®çš„åˆ‡å…¥ç‚¹ã€‚">
+      <div class="mb-6 sm:mb-8">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1.5">Commercial Launchpad</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Installed Base: Volume vs. Clinical Value</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81] mb-1">Logistics &amp; Supply Backbone</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-5">High-Volume Lines (95.4% of Units)</h3>
+            <div class="space-y-3.5">
+              <div class="flex justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-200 border-l-4 border-l-[#0F4C81]">
+                <span class="font-semibold text-slate-800">Infusion &amp; IV Access</span>
+                <span class="font-extrabold text-[#0F4C81]">621 000 units</span>
+              </div>
+              <div class="flex justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-200 border-l-4 border-l-[#0F4C81]">
+                <span class="font-semibold text-slate-800">Hemodialysis &amp; OEM Components</span>
+                <span class="font-extrabold text-[#0F4C81]">293 000 units</span>
+              </div>
+              <div class="flex justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-200 border-l-4 border-l-[#0F4C81]">
+                <span class="font-semibold text-slate-800">Silicone Foley Catheters</span>
+                <span class="font-extrabold text-[#0F4C81]">292 000 units</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-6 text-sm font-bold text-slate-600">Secures hospital vendor codes &amp; logistics reliability</p>
+        </div>
+
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81] mb-1">Primary Margin &amp; Cross-Sell Engine</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-5">High-Value Clinical Catheters</h3>
+            <div class="space-y-3.5">
+              <div class="flex justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-200 border-l-4 border-l-[#38BDF8]">
+                <span class="font-semibold text-slate-800">Central Venous Catheters (CVC)</span>
+                <span class="font-extrabold text-[#0F4C81]">44 000 kits</span>
+              </div>
+              <div class="flex justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-200 border-l-4 border-l-[#38BDF8]">
+                <span class="font-semibold text-slate-800">Clinical Hemodialysis Kits (HC)</span>
+                <span class="font-extrabold text-[#0F4C81]">13 000 kits</span>
+              </div>
+              <div class="flex justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-200 border-l-4 border-l-[#38BDF8]">
+                <span class="font-semibold text-slate-800">IBP Transducers &amp; Drainage</span>
+                <span class="font-extrabold text-[#0F4C81]">14 000 units</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-6 text-sm font-bold text-[#0F4C81]">Direct entry point for Arterial Kits &amp; Introducer Sheaths</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: 2027 REVENUE GROWTH BRIDGE -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-5 sm:py-6"
+             data-title="2027 Revenue Growth Bridge"
+             data-section="7"
+             data-cn="2027å¹´è¥æ”¶ç»“æž„ä¼˜åŒ–ä¸Žå¢žé•¿è·¯å¾„ï¼ˆ1,043ä¸‡å…ƒ â†’ 1,100ä¸‡å…ƒï¼‰ï¼šé¢å¯¹200ä¸‡å…ƒæ—§äº§å“çº¿è®¡åˆ’é€€å‡ºå¸¦æ¥çš„è°ƒæ•´ç©ºé—´ï¼Œæˆ‘ä»¬å°†åšå®šæŽ¨åŠ¨æ ¸å¿ƒåŒ»ç–—å™¨æ¢°å®žçŽ°+257ä¸‡å…ƒï¼ˆ+30.5%ï¼‰çš„å¼ºåŠ²å†…ç”Ÿå¢žé•¿â€”â€”å…¶ä¸­200ä¸‡å…ƒå…¨é¢å¡«è¡¥æ—§å“é€€å‡ºç¼ºå£ã€ç¨³å›º2026å¹´ä¸šç»©åŸºç›˜ï¼Œé¢å¤–57ä¸‡å…ƒå®žçŽ°æ•´ä½“å‡€å¢žé•¿ï¼ˆåŒæ¯”+5.5%ï¼‰ã€‚">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+        <div>
+          <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1">Portfolio Rebalancing</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">2027 Revenue Bridge (Â¥10.43M â†’ Â¥11.00M)</h2>
+        </div>
+        <span class="text-xs sm:text-sm font-extrabold text-[#0F4C81] bg-blue-50 border border-blue-200 px-3.5 py-1.5 rounded-full self-start">
+          +Â¥2.57M Core Expansion (+30.5%)
+        </span>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm overflow-x-auto">
+        <div class="min-w-[680px]">
+          <div class="flex items-end gap-4 sm:gap-6 h-52 pt-4 border-b-2 border-slate-300">
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <span class="text-xs sm:text-sm font-extrabold text-slate-900">Â¥10.43M</span>
+              <div class="anim-bar w-full bg-[#0F4C81] rounded-t-lg" data-height="168px" style="height:0px;transition:height 0.7s ease;"></div>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <span class="text-xs sm:text-sm font-extrabold text-slate-500">-Â¥2.00M</span>
+              <div class="anim-bar w-full bg-slate-200 border-2 border-dashed border-slate-400 rounded-lg" data-height="32px" style="height:0px;margin-bottom:136px;transition:height 0.7s ease 0.1s;"></div>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <span class="text-xs sm:text-sm font-extrabold text-[#0F4C81]">+Â¥0.95M</span>
+              <div class="anim-bar w-full bg-[#0F4C81]" data-height="16px" style="height:0px;margin-bottom:136px;border-radius:6px;transition:height 0.7s ease 0.2s;"></div>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <span class="text-xs sm:text-sm font-extrabold text-[#0F4C81]">+Â¥0.70M</span>
+              <div class="anim-bar w-full bg-[#38BDF8]" data-height="12px" style="height:0px;margin-bottom:152px;border-radius:6px;transition:height 0.7s ease 0.3s;"></div>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <span class="text-xs sm:text-sm font-extrabold text-[#0F4C81]">+Â¥0.50M</span>
+              <div class="anim-bar w-full bg-[#0F4C81]" data-height="9px" style="height:0px;margin-bottom:164px;border-radius:6px;transition:height 0.7s ease 0.4s;"></div>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <span class="text-xs sm:text-sm font-extrabold text-[#0F4C81]">+Â¥0.42M</span>
+              <div class="anim-bar w-full bg-[#38BDF8]" data-height="8px" style="height:0px;margin-bottom:173px;border-radius:6px;transition:height 0.7s ease 0.5s;"></div>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <span class="text-sm sm:text-base font-extrabold text-[#0F4C81]">Â¥11.00M</span>
+              <div class="anim-bar w-full bg-gradient-to-t from-[#0F4C81] to-[#38BDF8] rounded-t-lg" data-height="181px" style="height:0px;transition:height 0.8s ease 0.6s;"></div>
+            </div>
+          </div>
+
+          <div class="flex gap-4 sm:gap-6 text-center pt-2.5 text-xs sm:text-sm font-bold">
+            <span class="flex-1 text-slate-900">2026 Total</span>
+            <span class="flex-1 text-slate-500">Legacy Exit</span>
+            <span class="flex-1 text-[#0F4C81]">CVC &amp; IBP Core</span>
+            <span class="flex-1 text-[#0F4C81]">HC, MG &amp; LT/PICC</span>
+            <span class="flex-1 text-[#0F4C81]">Arterial &amp; Sheaths</span>
+            <span class="flex-1 text-[#0F4C81]">Drainage +</span>
+            <span class="flex-1 text-slate-900 font-extrabold">2027 Target</span>
+          </div>
+        </div>
+
+        <!-- Two-Step Core Expansion Callout -->
+        <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 flex items-center justify-between">
+            <span class="font-semibold text-slate-700">1. Baseline Replacement (Covers -Â¥2.00M Exit)</span>
+            <span class="font-extrabold text-slate-900">+Â¥2.00M Core</span>
+          </div>
+          <div class="bg-blue-50/80 border border-blue-200 rounded-xl px-4 py-2.5 flex items-center justify-between">
+            <span class="font-semibold text-[#0F4C81]">2. Net Growth Above Â¥10.43M Record (+5.5% YoY)</span>
+            <span class="font-extrabold text-[#0F4C81]">+Â¥0.57M Net</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: CORE LINES & ONE-STEP DRAINAGE CATHETER -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="Core Strength & One-Step Drainage"
+             data-section="7"
+             data-cn="ç¬¬ä¸€éƒ¨åˆ†ï¼šç¨³å›ºæ ¸å¿ƒä¸»åŠ›çº¿ä¸Žä¸€æ­¥æ³•å¼•æµå¯¼ç®¡å¸‚åœºå®šä½ã€‚é‰´äºŽæ–°èŽ·è¯MDRå™¨æ¢°æ‰“å¼€åŒ»é™¢å‡†å…¥éœ€è¦åŸ¹è‚²å‘¨æœŸï¼Œ2027å¹´æˆ‘ä»¬å°†ä¾æ‰˜44 000å¥—CVCä¸Ž13 000å¥—è¡€é€å¯¼ç®¡çš„å­˜é‡ä¼˜åŠ¿ã€åŠ é€ŸæŽ¨å¹¿MG150/250/350è¡€æ¶²çŒæµå™¨ï¼ŒåŒæ—¶ä¸ºä¸€æ­¥æ³•å¼•æµå¯¼ç®¡ç²¾å‡†é”å®šç»çš®è„“è‚¿ã€èƒ¸è…¹è…”åŠæ™®å¤–ç§‘å¼•æµæ‹›æ ‡èµ›é“ï¼Œç­‘ç‰¢çŽ°é‡‘æµä¸Žå¢žé•¿åŽ‹èˆ±çŸ³ã€‚">
+      <div class="mb-6">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1">Part I â€¢ Balancing Core Lines &amp; New Launches</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Core Strength &amp; One-Step Drainage Positioning</h2>
+        <p class="mt-1.5 text-base text-slate-600">
+          New MDR devices take time to open hospital accountsâ€”requiring steady expansion on CVC, HC, MG, and One-Step Drainage.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <svg width="100%" height="54" viewBox="0 0 260 54" class="mb-4">
+              <rect x="4" y="17" width="46" height="20" rx="5" fill="#0F4C81"/>
+              <path d="M50 27 H155" stroke="#0F4C81" stroke-width="6" stroke-linecap="round"/>
+              <path d="M155 27 C175 27 180 13 205 13 H245" stroke="#38BDF8" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M155 27 C175 27 180 41 205 41 H245" stroke="#0F4C81" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </svg>
+            <p class="text-xs font-extrabold uppercase text-[#0F4C81] mb-1">Anchor Vascular Line</p>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">CVC &amp; Hemodialysis Kits</h3>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Scale our 44 000 CVC and 13 000 HC base across recurring ICU and dialysis tenders.
+            </p>
+          </div>
+          <p class="mt-5 pt-3 border-t border-slate-100 text-xs font-bold text-[#0F4C81]">Proven MDR Certified Cash-Flow Engine</p>
+        </div>
+
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <svg width="100%" height="54" viewBox="0 0 260 54" class="mb-4">
+              <rect x="75" y="9" width="110" height="36" rx="12" fill="#EFF6FF" stroke="#0F4C81" stroke-width="3"/>
+              <line x1="25" y1="27" x2="75" y2="27" stroke="#0F4C81" stroke-width="4" stroke-linecap="round"/>
+              <line x1="185" y1="27" x2="235" y2="27" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="108" cy="27" r="5" fill="#38BDF8"/>
+              <circle cx="130" cy="27" r="5" fill="#0F4C81"/>
+              <circle cx="152" cy="27" r="5" fill="#38BDF8"/>
+            </svg>
+            <p class="text-xs font-extrabold uppercase text-[#0F4C81] mb-1">Blood Purification Growth</p>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">MG Series Hemoperfusion</h3>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Expand MG150, MG250, and MG350 cartridges in ICU sepsis and nephrology centers.
+            </p>
+          </div>
+          <p class="mt-5 pt-3 border-t border-slate-100 text-xs font-bold text-[#0F4C81]">High-Margin ICU &amp; Renal Differentiation</p>
+        </div>
+
+        <div class="step-item bg-white border-2 border-[#0F4C81] rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <svg width="100%" height="54" viewBox="0 0 260 54" class="mb-4">
+              <rect x="18" y="20" width="38" height="14" rx="4" fill="#0F4C81"/>
+              <path d="M56 27 H195 C215 27 222 11 206 9 C192 7 188 21 200 25" stroke="#38BDF8" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </svg>
+            <p class="text-xs font-extrabold uppercase text-[#0F4C81] mb-1">New Market Positioning</p>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">One-Step Drainage Catheter</h3>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Define clinical niche in percutaneous abscess, pleural, and general surgery drainage bids.
+            </p>
+          </div>
+          <p class="mt-5 pt-3 border-t border-slate-100 text-xs font-bold text-[#0F4C81]">Dedicated Tender &amp; Interventional Niche</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: NEW EU MDR FOCUS 01 â€” ARTERIAL CATHETERS -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="New MDR Focus 01 â€¢ Arterial Catheter Kits"
+             data-section="7"
+             data-cn="2027é‡ç‚¹MDRæ–°å“ï¼ˆä¸€ï¼‰åŠ¨è„‰å¯¼ç®¡ï¼ˆ2026å¹´12æœˆèŽ·è¯ï¼‰ï¼šé‡‡ç”¨é«˜æ˜¾å½±èšæ°¨é…¯ç®¡èº«ä¸Žç²¾å‡†å¡žå°”ä¸æ ¼å®‰å…¨å¯¼ä¸è®¾è®¡ï¼Œè§„æ ¼åž‹å·é½å…¨å¹¶æ¶µç›–é€‚ç”¨äºŽçº¤ç»†è¡€ç®¡çš„ç²¾ç»†å°è§„æ ¼ã€‚æˆ‘ä»¬å°†è”åŠ¨çŽ°æœ‰44 000å¥—CVCä¸Ž9 000å¥—IBPä¼ æ„Ÿå™¨æ‰“é€ ICUåŠæ‰‹æœ¯å®¤æ‰“åŒ…æ–¹æ¡ˆï¼Œå€ŸåŠ›çŽ°æœ‰ä¾›åº”å•†ä»£ç æŽ¨è¿›H1ä¸´åºŠè¯•ç”¨ä¸ŽH2æ‹›æ ‡æ”¾é‡ã€‚">
+      <div class="mb-6">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1">New EU MDR Focus 01 â€¢ Dec 2026 Certified</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Arterial Catheters</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+        <div class="step-item lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-center">
+          <h3 class="text-xl font-extrabold text-[#0F4C81] mb-4">Clinical Positioning &amp; Rollout</h3>
+          <ul class="space-y-3 text-slate-700 text-base leading-relaxed list-disc pl-5">
+            <li><strong>ICU &amp; OR Bundle:</strong> Pairs directly with IBP transducers and CVC kits</li>
+            <li><strong>Seldinger Safety Design:</strong> Precision guidewire placement paired with durable, high-visibility radiopaque polyurethane</li>
+            <li><strong>Wider Range:</strong> Comprehensive size portfolio offering specialized smaller sizes for delicate vasculature</li>
+            <li><strong>Phased Account Opening:</strong> H1 clinical trials build H2 tender traction</li>
+            <li><strong>Zero Onboarding Friction:</strong> Uses active vendor codes in Iberia and Balkans</li>
+          </ul>
+        </div>
+
+        <div class="step-item lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Device Architecture &amp; Cross-Sell Pathway</p>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-5">
+              <svg width="100%" height="72" viewBox="0 0 420 72">
+                <rect x="24" y="24" width="44" height="24" rx="5" fill="#0F4C81"/>
+                <polygon points="68,18 96,26 96,46 68,54" fill="#38BDF8" opacity="0.85"/>
+                <rect x="96" y="31" width="230" height="10" rx="3" fill="#0F4C81"/>
+                <path d="M326 36 H396" stroke="#64748B" stroke-width="3" stroke-dasharray="6 4" class="svg-dash"/>
+                <text x="210" y="13" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Radiopaque PU Catheter + Safety Seldinger Guidewire</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="bg-[#0F4C81] text-white rounded-xl p-5 text-center">
+            <p class="text-xs font-bold uppercase tracking-wider text-sky-200">Installed Base Cross-Sell</p>
+            <p class="text-lg font-extrabold mt-1">44 000 CVCs + 9 000 IBP â†’ H1 Clinical Trials â†’ H2 Tenders</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: NEW EU MDR FOCUS 02 â€” INTRODUCER SHEATH KITS -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="New MDR Focus 02 â€¢ Introducer Sheath Kits"
+             data-section="7"
+             data-cn="2027é‡ç‚¹MDRæ–°å“ï¼ˆäºŒï¼‰å¯¼ç®¡éž˜å¥—ä»¶ï¼ˆ2026å¹´12æœˆèŽ·è¯ï¼‰ï¼šé…å¤‡å¯é æ­¢è¡€é˜€ä¸ŽæŠ—æŠ˜æ¸ç»†éž˜ç®¡ï¼Œå®Œæ•´è´¯é€šå¯¼ä¸ã€æ‰©å¼ å™¨ä¸Žæ²»ç–—å¯¼ç®¡é€šè·¯ç”Ÿæ€ï¼ŒåŠ©åŠ›åˆ‡å…¥å¿ƒå¯¼ç®¡å®¤åŠä»‹å…¥æ”¾å°„ç§‘å®¤ã€‚æˆ‘ä»¬å°†ä¾æ‰˜çŽ°æœ‰13 000å¥—è¡€é€å¯¼ç®¡åŒ…ä¸Ž1 500æ ¹å¯¼ä¸ä¸“ç§‘ç»é”€å•†ç½‘ç»œï¼Œé€šè¿‡ç²¾å‡†ä¸´åºŠè¯•ç”¨ç¨³æ­¥å¼€æ‹“æ–°ç§‘å®¤ä¸šåŠ¡ã€‚">
+      <div class="mb-6">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1">New EU MDR Focus 02 â€¢ Dec 2026 Certified</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Introducer Sheath Kits</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+        <div class="step-item lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between order-2 lg:order-1">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Hemostasis Valve &amp; Interventional Entry</p>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-5">
+              <svg width="100%" height="72" viewBox="0 0 420 72">
+                <rect x="30" y="22" width="46" height="28" rx="6" fill="#38BDF8"/>
+                <path d="M53 50 V62 H105" stroke="#0F4C81" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <rect x="105" y="56" width="18" height="10" rx="3" fill="#0F4C81"/>
+                <polygon points="76,26 340,29 368,36 340,43 76,46" fill="#0F4C81"/>
+                <text x="235" y="13" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Hemostasis Valve + Side-Port + Tapered Sheath</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="bg-[#0F4C81] text-white rounded-xl p-5 text-center">
+            <p class="text-xs font-bold uppercase tracking-wider text-sky-200">Installed Base Cross-Sell</p>
+            <p class="text-lg font-extrabold mt-1">13 000 HC Kits + 1 500 Guidewires â†’ Cath Lab &amp; Radiology Entry</p>
+          </div>
+        </div>
+
+        <div class="step-item lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-center order-1 lg:order-2">
+          <h3 class="text-xl font-extrabold text-[#0F4C81] mb-4">Interventional Expansion &amp; Rollout</h3>
+          <ul class="space-y-3 text-slate-700 text-base leading-relaxed list-disc pl-5">
+            <li><strong>Completes Access Portfolio:</strong> Bridges guidewires, dilators, and therapeutic catheters</li>
+            <li><strong>Kink-Resistant Tapered Tip:</strong> Smooth vessel entry with reliable hemostasis valve</li>
+            <li><strong>New Department Entry:</strong> Opens Cath Labs and Interventional Radiology suites</li>
+            <li><strong>Gradual Account Opening:</strong> Seed samples via specialized interventional partners</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: EU MDR 4-WAVE LAUNCH SEQUENCE -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="EU MDR 4-Wave Launch Sequence"
+             data-section="7"
+             data-cn="EU MDRå››é˜¶æ®µæ³•è§„å–è¯ä¸Žå•†ä¸šåŒ–æŽ¨è¿›è·¯çº¿å›¾ï¼šç¬¬ä¸€æ³¢ï¼ˆ2025å¹´12æœˆèŽ·è¯ï¼‰CVCã€HCåŠä¸€æ­¥æ³•å¼•æµå¯¼ç®¡å·²å½¢æˆæ ¸å¿ƒä¸šåŠ¡åŸºç›˜ï¼›ç¬¬äºŒæ³¢ï¼ˆ2026å¹´2æœˆèŽ·è¯ï¼‰é€æžå™¨ã€ç¡…èƒ¶å¯¼å°¿ç®¡åŠè¾“æ¶²è€—æå¤¯å®žèµ°é‡åŸºç¡€ï¼›ç¬¬ä¸‰æ³¢ï¼ˆ2026å¹´12æœˆèŽ·è¯ï¼‰åŠ¨è„‰å¯¼ç®¡ã€å¯¼ç®¡éž˜ä¸Žæ— æŸä¼¤é’ˆå°†äºŽ2027å¹´H1å…¨é¢çˆ¬å¡ï¼›ç¬¬å››æ³¢ï¼ˆé¢„è®¡2027å¹´7æœˆèŽ·è¯ï¼‰é•¿æœŸè¡€é€å¯¼ç®¡ï¼ˆLT HCï¼‰ä¸ŽPICCå°†åœ¨H1å®Œæˆè¯•ç”¨å¹¶åœ¨Q3â€“Q4å®žçŽ°é«˜æ¯›åˆ©æ”¾é‡ã€‚">
+      <div class="mb-6 sm:mb-8">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1.5">Regulatory Compliance</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">EU MDR 4-Wave Launch Sequence</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-extrabold bg-slate-200 text-slate-700 px-3 py-1 rounded-md mb-4">DEC 2025 â€¢ CERTIFIED</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">Core Catheter Base</h3>
+            <p class="text-slate-600 text-base leading-relaxed">CVC, HC, and One-Step Drainage catheter kits.</p>
+          </div>
+          <p class="mt-6 pt-3 border-t border-slate-100 text-xs font-bold text-slate-500">Wave 01 â€¢ Active Commercial Base</p>
+        </div>
+
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-extrabold bg-slate-200 text-slate-700 px-3 py-1 rounded-md mb-4">FEB 2026 â€¢ CERTIFIED</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">Broad Consumables</h3>
+            <p class="text-slate-600 text-base leading-relaxed">Haemodialysers, Foley, IV access, guidewires.</p>
+          </div>
+          <p class="mt-6 pt-3 border-t border-slate-100 text-xs font-bold text-slate-500">Wave 02 â€¢ Volume Anchor</p>
+        </div>
+
+        <div class="step-item bg-blue-50/70 border-2 border-[#0F4C81] rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-extrabold bg-[#0F4C81] text-white px-3 py-1 rounded-md mb-4">DEC 2026 â€¢ H1 RAMP-UP</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">Arterial &amp; Sheath Wave</h3>
+            <p class="text-slate-700 text-base leading-relaxed">Arterial kits, introducer sheaths, Huber needles.</p>
+          </div>
+          <p class="mt-6 pt-3 border-t border-blue-200 text-xs font-bold text-[#0F4C81]">Wave 03 â€¢ 2027 Key Launch</p>
+        </div>
+
+        <div class="step-item bg-sky-50/70 border-2 border-[#38BDF8] rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-extrabold bg-[#0F4C81] text-white px-3 py-1 rounded-md mb-4">JUL 2027 â€¢ Q3â€“Q4 LAUNCH</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">Strategic LT HC &amp; PICC</h3>
+            <p class="text-slate-700 text-base leading-relaxed">H1 field testing ahead of Q3â€“Q4 market rollout.</p>
+          </div>
+          <p class="mt-6 pt-3 border-t border-sky-200 text-xs font-bold text-[#0F4C81]">Wave 04 â€¢ High-Margin Expansion</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: STRATEGIC PIPELINE â€” LT HC & PICC FIELD TESTING -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="LT HC & PICC Field Testing"
+             data-section="7"
+             data-cn="æˆ˜ç•¥ç®¡çº¿ï¼šé•¿æœŸè¡€é€å¯¼ç®¡ï¼ˆLT HCï¼‰ä¸ŽPICCä»Žä¸€çº¿è¯•ç”¨åˆ°Q3â€“Q4åŠ é€Ÿæ”¾é‡ã€‚ç¬¬ä¸€é˜¶æ®µï¼ˆQ1â€“Q2å–è¯å‰éªŒè¯ï¼‰ï¼šåœ¨æ ¸å¿ƒè¡€ç®¡ä¸Žè‚¾ç§‘ä¸­å¿ƒå¼€å±•ä¸´åºŠè¯„ä¼°ï¼Œç»“åˆä¼Šæ¯”åˆ©äºšä¸Žå·´å°”å¹²ä¸´åºŠè§„èŒƒä¼˜åŒ–å¥—ä»¶é…ä»¶åŠé•¿åº¦é…ç½®ï¼Œæå‰å®Œæˆæ ‡ä¹¦èµ„æ–™ç­¹å¤‡ï¼›ç¬¬äºŒé˜¶æ®µï¼ˆ2027å¹´7æœˆMDRèŽ·è¯åŽï¼‰ï¼šè¿…é€Ÿå°†H1è¯•ç”¨åŒ»é™¢è½¬åŒ–ä¸ºæ­£å¼å•†ä¸šè®¢å•ï¼Œå…¨é¢æ‹“å±•æ…¢æ€§é€æžåŠè‚¿ç˜¤/é—¨è¯Šè¾“æ¶²é«˜æ¯›åˆ©å¸‚åœºã€‚">
+      <div class="mb-6 sm:mb-8">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1.5">Preparing High-Margin Second-Half Growth</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">LT HC &amp; PICC: Field Testing to Q3â€“Q4 Launch</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="text-xs font-extrabold uppercase text-[#0F4C81]">Phase 1 â€¢ Q1â€“Q2 2027 Field Testing</span>
+            <span class="text-xs font-bold bg-blue-50 text-[#0F4C81] border border-blue-200 px-3 py-1 rounded-full">Pre-MDR Validation</span>
+          </div>
+          <h3 class="text-2xl font-extrabold text-slate-900 mb-4">Validate &amp; Adapt to Market Needs</h3>
+          <ul class="space-y-3 text-slate-700 text-base leading-relaxed list-disc pl-5">
+            <li><strong>Hands-On Clinical Evaluations:</strong> Place pre-launch LT HC and PICC samples with key vascular and renal specialists</li>
+            <li><strong>Configuration Refinement:</strong> Adjust kit accessories, introducers, and lengths to match Iberia &amp; Balkans protocols</li>
+            <li><strong>Tender Dossier Preparation:</strong> Build clinical feedback files before July MDR issuance</li>
+          </ul>
+        </div>
+
+        <div class="step-item bg-white border-2 border-[#0F4C81] rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="text-xs font-extrabold uppercase text-[#0F4C81]">Phase 2 â€¢ Q3â€“Q4 2027 Acceleration</span>
+            <span class="text-xs font-bold bg-[#0F4C81] text-white px-3 py-1 rounded-full">Jul 2027 MDR Go-Live</span>
+          </div>
+          <h3 class="text-2xl font-extrabold text-slate-900 mb-4">Capture Full Second-Half Potential</h3>
+          <ul class="space-y-3 text-slate-700 text-base leading-relaxed list-disc pl-5">
+            <li><strong>Long-Term Silicone HC:</strong> Expand chronic dialysis accounts beyond acute catheter supply</li>
+            <li><strong>Comprehensive PICC Kits:</strong> Target oncology and outpatient infusion units with full accessory sets</li>
+            <li><strong>Immediate Q3 Conversion:</strong> Convert H1 test sites into commercial orders upon MDR release</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: INTO THE FIELD â€” 2027 ACTIVATION MATRIX -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="2027 Field Activation Matrix"
+             data-section="13"
+             data-cn="ç¬¬äºŒéƒ¨åˆ†ï¼š2027ä¸€çº¿å¸‚åœºä¸Žä¸´åºŠæŽ¨å¹¿çŸ©é˜µã€‚åœ¨ä¼Šæ¯”åˆ©äºšæˆç†Ÿå¸‚åœºï¼Œæˆ‘ä»¬å°†å€ŸåŠ©SEMICYUCä¸ŽSERVEIå›½å®¶çº§å­¦æœ¯å¤§ä¼šçŽ°åœºæ¼”ç¤ºåŠ¨è„‰å¯¼ç®¡ã€å¯¼ç®¡éž˜åŠä¸€æ­¥æ³•å¼•æµå¯¼ç®¡ï¼Œå¹¶é€šè¿‡ç™¾åˆåŒ»ç–—ä¸´åºŠå®žæ“åŸ¹è®­æ·±åŒ–LT HCä¸ŽPICCè¯•ç”¨è½¬åŒ–ï¼›åœ¨å·´å°”å¹²æ‹“å±•å¸‚åœºï¼Œæˆ‘ä»¬å°†é€šè¿‡VASã€ICEOSä¸ŽSRATIç­‰åŒºåŸŸå­¦æœ¯è®ºå›åŠç½—é©¬å°¼äºšã€ä¿åŠ åˆ©äºšç­‰å›½åŒ»é™¢ç§‘å®¤åœ†æ¡Œä¼šï¼Œå…¨é¢åŠ é€Ÿäº§å“å¯¼å…¥ã€‚">
+      <div class="mb-5 sm:mb-6">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1">Part II â€¢ Field &amp; Clinical Activation</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">2027 Field Activation Matrix</h2>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-sm">
+        <p class="text-center text-xs font-extrabold uppercase tracking-widest text-slate-500 mb-4">
+          &#9650; Broad Congress &amp; Scientific Forum Visibility
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="step-item bg-slate-50 border border-slate-200 border-l-4 border-l-[#0F4C81] rounded-xl p-6">
+            <p class="text-xs font-extrabold uppercase text-[#0F4C81] mb-1">Iberia â€¢ National Congress Visibility</p>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">SEMICYUC &amp; SERVEI</h3>
+            <p class="text-slate-600 text-base">Live Arterial Kit, Sheath, and One-Step Drainage demos.</p>
+          </div>
+
+          <div class="step-item bg-slate-50 border border-slate-200 border-l-4 border-l-[#38BDF8] rounded-xl p-6">
+            <p class="text-xs font-extrabold uppercase text-[#0F4C81] mb-1">Balkans â€¢ Regional Forum Reach</p>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">VAS, ICEOS &amp; SRATI</h3>
+            <p class="text-slate-600 text-base">Multi-country renal, MG hemoperfusion, and ICU showcase.</p>
+          </div>
+
+          <div class="step-item bg-slate-50 border border-slate-200 border-l-4 border-l-[#0F4C81] rounded-xl p-6">
+            <p class="text-xs font-extrabold uppercase text-[#0F4C81] mb-1">Iberia â€¢ Deep Clinical Training</p>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">Baihe Medical Hands-On Sessions</h3>
+            <p class="text-slate-600 text-base">Hands-on workshops and H1 testing for LT HC &amp; PICC.</p>
+          </div>
+
+          <div class="step-item bg-slate-50 border border-slate-200 border-l-4 border-l-[#38BDF8] rounded-xl p-6">
+            <p class="text-xs font-extrabold uppercase text-[#0F4C81] mb-1">Balkans â€¢ Local Hospital Conversion</p>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">Regional Trial Seeding</h3>
+            <p class="text-slate-600 text-base">Hospital roundtables in Romania, Bulgaria, and neighbors.</p>
+          </div>
+        </div>
+
+        <p class="text-center text-xs font-extrabold uppercase tracking-widest text-[#0F4C81] mt-4">
+          &#9660; Hands-On Clinical Trials, Workshops &amp; Hospital Conversion
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: 2027 CONGRESS & FORUM CALENDAR (2027 SCHEDULE) -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-5 sm:py-6"
+             data-title="2027 Congress & Forum Calendar"
+             data-section="13"
+             data-cn="2027å¹´é‡ç‚¹å­¦æœ¯ä¼šè®®ä¸Žå±•ä¼šæ—¥ç¨‹ï¼š4æœˆ15â€“17æ—¥è´å°”æ ¼èŽ±å¾·ç¬¬15å±Šæ¬§æ´²è¡€ç®¡é€šè·¯å­¦ä¼šï¼ˆVASï¼‰å¹´ä¼šã€5æœˆ3â€“5æ—¥è¨æ ¼å‹’å¸ƒç¬¬5å±Šä½“å¤–å™¨å®˜æ”¯æŒå¤§ä¼šï¼ˆICEOSï¼‰ã€5æœˆè‘¡è„ç‰™SPCIä¸Žç½—é©¬å°¼äºšSRATIé‡ç—‡å¹´ä¼šã€6æœˆå¡žç»´åˆ©äºšSEMICYUCä¸Žå¤§åŠ é‚£åˆ©SERVEIå¤§ä¼šã€10æœˆå¡žç»´åˆ©äºšS.E.N.è‚¾è„ç—…å¹´ä¼šï¼Œå¹¶è”åŠ¨WHXè¿ªæ‹œã€ç¬¬64å±ŠERAåŠMEDICAå›½é™…å±•ä¼šï¼Œå…¨å¹´ç²¾å‡†æŽ¨è¿›æ ¸å¿ƒä¸ŽMDRæ–°å“ä¸´åºŠè½¬åŒ–ã€‚">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+        <div>
+          <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1">2027 Scientific &amp; Clinical Forums</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">2027 Congress &amp; Forum Calendar</h2>
+        </div>
+        <div id="congress-filter-bar" class="flex flex-wrap gap-2">
+          <button class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700" data-region="all" type="button">All Events (6)</button>
+          <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700" data-region="iberia" type="button">Iberia</button>
+          <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700" data-region="balkans" type="button">Balkans</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <table id="congress-table" class="w-full text-left border-collapse min-w-[680px]">
+          <thead>
+            <tr class="bg-[#0F4C81] text-white">
+              <th class="py-3 px-4 text-xs sm:text-sm font-bold">Confirmed Date</th>
+              <th class="py-3 px-4 text-xs sm:text-sm font-bold">Congress / Scientific Forum</th>
+              <th class="py-3 px-4 text-xs sm:text-sm font-bold">Location</th>
+              <th class="py-3 px-4 text-xs sm:text-sm font-bold">Featured Device Focus</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+            <tr data-region="balkans" class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-extrabold text-[#0F4C81]">Apr 15â€“17, 2027</td>
+              <td class="py-3 px-4 font-bold text-slate-900">15th VAS Congress (Vascular Access Society)</td>
+              <td class="py-3 px-4 text-slate-600">Belgrade, Serbia</td>
+              <td class="py-3 px-4 font-bold text-[#0F4C81]">HC, Sheaths, LT HC &amp; PICC Trials</td>
+            </tr>
+            <tr data-region="balkans" class="bg-slate-50/70 hover:bg-slate-100/70">
+              <td class="py-3 px-4 font-extrabold text-[#0F4C81]">May 3â€“5, 2027</td>
+              <td class="py-3 px-4 font-bold text-slate-900">5th ICEOS (Extracorporeal Organ Support)</td>
+              <td class="py-3 px-4 text-slate-600">Zagreb, Croatia</td>
+              <td class="py-3 px-4 font-bold text-[#0F4C81]">MG150/250/350, HC &amp; ICU CRRT</td>
+            </tr>
+            <tr data-region="both" class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-extrabold text-[#0F4C81]">May 5â€“7 &amp; 12â€“16</td>
+              <td class="py-3 px-4 font-bold text-slate-900">XXIX SPCI Congress &amp; SRATI 2027 (ICU)</td>
+              <td class="py-3 px-4 text-slate-600">Oeiras (PT) &amp; Sinaia (RO)</td>
+              <td class="py-3 px-4 font-bold text-[#0F4C81]">Arterial Kits, IBP, CVC, MG Series</td>
+            </tr>
+            <tr data-region="iberia" class="bg-slate-50/70 hover:bg-slate-100/70">
+              <td class="py-3 px-4 font-extrabold text-[#0F4C81]">Jun 6â€“9 &amp; 16â€“18</td>
+              <td class="py-3 px-4 font-bold text-slate-900">LXII SEMICYUC &amp; XX SERVEI Congresses</td>
+              <td class="py-3 px-4 text-slate-600">Seville &amp; Gran Canaria</td>
+              <td class="py-3 px-4 font-bold text-[#0F4C81]">Arterial Kits, Sheaths, One-Step Drainage</td>
+            </tr>
+            <tr data-region="both" class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-extrabold text-[#0F4C81]">Oct 7â€“9, 2027</td>
+              <td class="py-3 px-4 font-bold text-slate-900">57th S.E.N. Congress &amp; SPN / SRN Autumn</td>
+              <td class="py-3 px-4 text-slate-600">Seville, Portugal &amp; Romania</td>
+              <td class="py-3 px-4 font-bold text-[#0F4C81]">Q3â€“Q4 LT HC, PICC &amp; MG350 Rollout</td>
+            </tr>
+            <tr data-region="both" class="bg-blue-50/60 hover:bg-blue-50">
+              <td class="py-3 px-4 font-extrabold text-[#0F4C81]">Jan, Jun &amp; Nov 2027</td>
+              <td class="py-3 px-4 font-bold text-slate-900">WHX Dubai (Jan 25â€“28), 64th ERA (Jun 3â€“6) &amp; MEDICA (Nov 15â€“18)</td>
+              <td class="py-3 px-4 text-slate-600">Dubai, Rotterdam &amp; DÃ¼sseldorf</td>
+              <td class="py-3 px-4 font-bold text-[#0F4C81]">Global Partner Meetings, LT HC, PICC &amp; MDR</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: FIELD CLINICAL WORKSHOPS -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="Field Workshops & Baihe Medical Training"
+             data-section="13"
+             data-cn="ä¸€çº¿ä¸´åºŠå®žæ“å·¥åŠä¸‰å¤§è½åœ°æ¨¡å¼ï¼šç¬¬ä¸€ï¼Œé‡ç—‡ç›‘æŠ¤ä¸“åœºâ€”â€”æºæ‰‹ICUä¸Žè¡€ç®¡é€šè·¯å›¢é˜Ÿå¼€å±•H1é˜¶æ®µåŠ¨è„‰å¯¼ç®¡ä¸ŽPICCä¸´åºŠå®žæ“æµ‹è¯•ï¼›ç¬¬äºŒï¼Œä»‹å…¥ä¸“åœºâ€”â€”é¢å‘ä»‹å…¥æ”¾å°„ç§‘åŒ»å¸ˆå¼€å±•å¯¼ç®¡éž˜ä¸Žä¸€æ­¥æ³•å¼•æµå¯¼ç®¡å°æž¶åŠä¸´åºŠè¯„ä¼°ï¼›ç¬¬ä¸‰ï¼Œåˆä½œä¼™ä¼´èµ‹èƒ½â€”â€”é€šè¿‡ç™¾åˆåŒ»ç–—ä¸“ä¸šåŸ¹è®­ä½“ç³»è®¤è¯ä¼Šæ¯”åˆ©äºšä¸Žå·´å°”å¹²ç»é”€å•†æŠ€æœ¯ä¸“å‘˜ï¼Œå…¨é¢æå‡æœ¬åœ°åŒ–ä¸´åºŠå­¦æœ¯æŽ¨å¹¿èƒ½åŠ›ã€‚">
+      <div class="mb-6 sm:mb-8">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1.5">Hands-On Hospital &amp; Distributor Conversion</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Field Clinical Workshops</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-[#0F4C81] flex items-center justify-center mb-5">
+              <i class="fa-solid fa-heart-pulse text-xl"></i>
+            </div>
+            <p class="text-xs font-extrabold uppercase text-[#0F4C81] mb-1">Critical Care</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">ICU Arterial &amp; PICC Labs</h3>
+            <p class="text-slate-600 text-base leading-relaxed">
+              H1 PICC testing with ICU and vascular access teams.
+            </p>
+          </div>
+          <p class="mt-6 pt-3 border-t border-slate-100 text-xs font-bold text-[#0F4C81]">Supports Q1â€“Q2 Arterial &amp; PICC Adoption</p>
+        </div>
+
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sky-100 text-[#0F4C81] flex items-center justify-center mb-5">
+              <i class="fa-solid fa-syringe text-xl"></i>
+            </div>
+            <p class="text-xs font-extrabold uppercase text-[#0F4C81] mb-1">Interventional</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">Cath Lab &amp; Drainage Trials</h3>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Introducer Sheath and One-Step Drainage bench evaluations for interventional radiologists.
+            </p>
+          </div>
+          <p class="mt-6 pt-3 border-t border-slate-100 text-xs font-bold text-[#0F4C81]">Opens New Interventional Suites</p>
+        </div>
+
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-[#0F4C81] flex items-center justify-center mb-5">
+              <i class="fa-solid fa-user-doctor text-xl"></i>
+            </div>
+            <p class="text-xs font-extrabold uppercase text-[#0F4C81] mb-1">Partner Enablement</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">Baihe Medical Training</h3>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Certifying Iberia and Balkan distributor specialists with hands-on clinical detailing playbooks.
+            </p>
+          </div>
+          <p class="mt-6 pt-3 border-t border-slate-100 text-xs font-bold text-[#0F4C81]">Scales Local Technical Sales Capacity</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: IBERIA 2027 TERRITORY PLAN -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="Iberia 2027 Territory Plan"
+             data-section="16"
+             data-cn="ç¬¬ä¸‰éƒ¨åˆ†ï¼šä¼Šæ¯”åˆ©äºšå¤§åŒº2027è¡ŒåŠ¨è®¡åˆ’ï¼ˆåŸºäºŽ552ä¸‡å…ƒ / 80.32ä¸‡ç¾Žå…ƒä¸šç»©åŸºç›˜æ·±æŒ–å­˜é‡é’±åŒ…ä»½é¢ï¼‰ã€‚è¥¿ç­ç‰™å¸‚åœºèšç„¦å„å¤§åŒºCVCã€è¡€é€ã€MG350åŠä¸€æ­¥æ³•å¼•æµæ‹›æ ‡ï¼Œç§¯æžå°†SEMICYUCä¸ŽSERVEIä¼šè®®å•†æœºè½¬åŒ–ä¸ºICUä¸´åºŠè¯•ç”¨ï¼Œå¹¶åŒæ­¥æŽ¨è¿›H1é˜¶æ®µLT HCä¸ŽPICCæµ‹è¯•ï¼›è‘¡è„ç‰™å¸‚åœºå…¨é¢å¯¹æŽ¥SPMSä¸­å¤®é‡‡è´­æ‹›æ ‡ï¼Œæ‰©å¤§çŽ°æœ‰è¡€ç®¡é€šè·¯åŒ»é™¢çš„CVCä¸ŽIBPäº¤å‰é”€å”®ï¼Œå¹¶åœ¨é‡Œæ–¯æœ¬å’Œæ³¢å°”å›¾ä¸¾åŠžLT HCä¸ŽPICCä¸´åºŠå®žæ“å·¥åŠã€‚">
+      <div class="mb-6">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1">Part III â€¢ Mature Market Wallet Expansion</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Iberia 2027 Territory Plan (Â¥5.52M Base)</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="step-item lg:col-span-4 bg-[#0B192C] text-white rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-[#38BDF8] mb-1">Iberian Field Hubs</p>
+            <p class="text-xl font-extrabold">Spain &amp; Portugal</p>
+          </div>
+          <svg width="100%" height="205" viewBox="0 0 220 210" class="my-2">
+            <polygon points="48,30 168,44 192,90 164,155 92,178 52,152 56,74" fill="#0F4C81" stroke="#38BDF8" stroke-width="2"/>
+            <polygon points="24,54 56,54 52,152 24,156" fill="#132642" stroke="#38BDF8" stroke-width="2"/>
+            <circle cx="112" cy="104" r="10" fill="none" stroke="#38BDF8" stroke-width="1.5" class="svg-pulse"/>
+            <circle cx="112" cy="104" r="5" fill="#38BDF8"/>
+            <text x="122" y="108" font-size="11" font-weight="700" fill="#F8FAFC">Madrid</text>
+            <circle cx="174" cy="88" r="5" fill="#38BDF8"/>
+            <text x="126" y="80" font-size="10" font-weight="700" fill="#CBD5E1">Barcelona</text>
+            <circle cx="94" cy="152" r="5" fill="#38BDF8"/>
+            <text x="102" y="156" font-size="10" font-weight="700" fill="#CBD5E1">Seville</text>
+            <circle cx="34" cy="126" r="9" fill="none" stroke="#38BDF8" stroke-width="1.5" class="svg-pulse"/>
+            <circle cx="34" cy="126" r="4.5" fill="#F8FAFC"/>
+            <text x="28" y="114" font-size="10" font-weight="700" fill="#F8FAFC">Lisbon</text>
+            <circle cx="36" cy="76" r="5" fill="#F8FAFC"/>
+            <text x="28" y="67" font-size="10" font-weight="700" fill="#F8FAFC">Porto</text>
+          </svg>
+          <div class="pt-3 border-t border-slate-800 text-xs sm:text-sm text-slate-300">
+            2026 Full-Year Revenue: <strong class="text-[#38BDF8]">Â¥5.52M (US$ 803.2k)</strong>
+          </div>
+        </div>
+
+        <div class="step-item lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col justify-center">
+          <h3 class="text-xl font-extrabold text-[#0F4C81] mb-4">Spain Action Plan</h3>
+          <ul class="space-y-3 text-slate-700 text-base leading-relaxed list-disc pl-5">
+            <li><strong>Core &amp; Drainage Tenders:</strong> Grow CVC, HC, MG350, and One-Step Drainage in autonomous bids</li>
+            <li><strong>Arterial &amp; Sheath Trials:</strong> Convert SEMICYUC &amp; SERVEI leads into private ICU evaluations</li>
+            <li><strong>H1 LT HC &amp; PICC Testing:</strong> Adapt kits with key clinicians ahead of Q3â€“Q4 rollout</li>
+          </ul>
+        </div>
+
+        <div class="step-item lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col justify-center">
+          <h3 class="text-xl font-extrabold text-[#0F4C81] mb-4">Portugal Action Plan</h3>
+          <ul class="space-y-3 text-slate-700 text-base leading-relaxed list-disc pl-5">
+            <li><strong>SPMS Tender Alignment:</strong> Position Arterial Kits, Sheaths, and One-Step Drainage in central bids</li>
+            <li><strong>CVC &amp; IBP Cross-Sell:</strong> Expand share inside active vascular access hospital accounts</li>
+            <li><strong>Hands-On Clinical Workshops:</strong> Host Lisbon and Porto hands-on sessions for LT HC &amp; PICC</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: WIDER BALKANS EXPANSION STRATEGY -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="Wider Balkans Expansion Strategy"
+             data-section="16"
+             data-cn="å·´å°”å¹²å¹¿åŸŸå¸‚åœº2027æ‹“å±•æˆ˜ç•¥ï¼ˆåŸºäºŽ491ä¸‡å…ƒå¤šå›½ä¸šç»©åŸºç›˜ï¼‰ï¼šå®žè¡Œåˆ†å±‚ç²¾å‡†çªç ´â€”â€”åœ¨ç½—é©¬å°¼äºšä¸Žä¿åŠ åˆ©äºšé‡ç‚¹å¤§å­¦åŒ»ç–—ä¸­å¿ƒå…¨é¢æ‰©å¤§CVCã€HCã€IBPã€åŠ¨è„‰å¯¼ç®¡åŠå¯¼ç®¡éž˜å…¬ç«‹æ‹›æ ‡è§„æ¨¡ï¼›åœ¨æ–¯æ´›æ–‡å°¼äºšä¸ŽåŒ—é©¬å…¶é¡¿ç¨³å›ºæ ¸å¿ƒCVCåŠOEMå­˜é‡ï¼Œå¹¶å¯¼å…¥MG350ã€å¯¼ç®¡éž˜ä¸Žä¸€æ­¥æ³•å¼•æµå¯¼ç®¡ï¼›åœ¨æ³¢é»‘ã€é˜¿å°”å·´å°¼äºšã€å¡žå°”ç»´äºšã€å…‹ç½—åœ°äºšåŠé»‘å±±å…¨é¢æ¿€æ´»å·²æ³¨å†Œç©ºç™½å“è§„ï¼ŒæŽ¨åŠ¨IBPã€ç¡…èƒ¶å¯¼å°¿ç®¡ä¸Žè‚¾ç§‘è€—ææ‰“åŒ…ä¸Šé‡ã€‚">
+      <div class="mb-6 sm:mb-8">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1.5">Multi-Country Territory Coverage â€¢ Â¥4.91M Base</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Wider Balkans Expansion Strategy</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="step-item bg-white border-2 border-[#0F4C81] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase bg-blue-50 text-[#0F4C81] px-2.5 py-1 rounded-md mb-3">Priority Growth Hubs</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">Romania &amp; Bulgaria</h3>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Scale public hospital tenders for CVC, HC, IBP, Arterial Kits, and Introducer Sheaths across major university centers.
+            </p>
+          </div>
+          <p class="mt-6 pt-3 border-t border-slate-100 text-xs font-bold text-[#0F4C81]">Primary Balkan Volume &amp; Tender Engine</p>
+        </div>
+
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase bg-sky-50 text-[#0F4C81] px-2.5 py-1 rounded-md mb-3">Established Anchors</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">Slovenia &amp; N. Macedonia</h3>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Protect core CVC and OEM volumes while adding MG350, Sheaths, and One-Step Drainage.
+            </p>
+          </div>
+          <p class="mt-6 pt-3 border-t border-slate-100 text-xs font-bold text-[#0F4C81]">High-Retention Portfolio Cross-Sell</p>
+        </div>
+
+        <div class="step-item bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase bg-blue-50 text-[#0F4C81] px-2.5 py-1 rounded-md mb-3">Portfolio Activation</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">Bosnia, Albania, Serbia, Croatia &amp; Montenegro</h3>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Activate dormant registrations and bundle IBP, Foley, and renal kits across local accounts.
+            </p>
+          </div>
+          <p class="mt-6 pt-3 border-t border-slate-100 text-xs font-bold text-[#0F4C81]">Unlocking Zero-Sales Registered SKUs</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: BALKANS LOCAL FIELD ACTIVITIES PLAN -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-6 sm:py-8"
+             data-title="Balkans Local Field Activities"
+             data-section="16"
+             data-cn="å·´å°”å¹²åˆ†å›½åˆ«ä¸€çº¿æŽ¨å¹¿æ‰§è¡Œè®¡åˆ’ï¼šç½—é©¬å°¼äºšä¸Žä¿åŠ åˆ©äºšèšç„¦åŠ¨è„‰å¯¼ç®¡ã€å¯¼ç®¡éž˜ã€IBPåŠä¸€æ­¥æ³•å¼•æµï¼Œä¾æ‰˜5æœˆSRATI 2027å¹´ä¼šã€ç»é”€å•†è®­ç»ƒè¥åŠICUåŒ»é™¢åœ†æ¡Œä¼šåŠ é€Ÿä¸Šé‡ï¼›æ–¯æ´›æ–‡å°¼äºšä¸Žå…‹ç½—åœ°äºšå€ŸåŠ›5æœˆè¨æ ¼å‹’å¸ƒç¬¬5å±ŠICEOSå¤§ä¼šå¼€å±•è¡€æ¶²çŒæµä¸Žè‚¾ç§‘ICUå·¥ä½œåŠï¼›å¡žå°”ç»´äºšä¸Žé»‘å±±è”åŠ¨4æœˆè´å°”æ ¼èŽ±å¾·ç¬¬15å±ŠVASå¹´ä¼šåŠå¤šSKUæ¿€æ´»è¿”åˆ©æ”¿ç­–ï¼Œç›˜æ´»12é¡¹å·²æ³¨å†Œäº§å“çº¿ï¼›åŒ—é©¬å…¶é¡¿ã€æ³¢é»‘ä¸Žé˜¿å°”å·´å°¼äºšé€šè¿‡åŒºåŸŸè®²è€…ä»£è¡¨å›¢ã€æ‹›æ ‡ç ”è®¨ä¼šåŠCVC+IBPè”åˆè¯•ç”¨å®žçŽ°å…¨é¢çªç ´ã€‚">
+      <div class="mb-6">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1">Country-Specific Field Execution</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Balkans Local Field Activities Plan</h2>
+      </div>
+
+      <div class="overflow-x-auto bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <thead>
+            <tr class="bg-[#0F4C81] text-white">
+              <th class="py-3.5 px-5 text-sm font-bold">Balkan Country Cluster</th>
+              <th class="py-3.5 px-5 text-sm font-bold">Target White-Space Lines</th>
+              <th class="py-3.5 px-5 text-sm font-bold">Local Field Activities (2027)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm sm:text-base">
+            <tr class="step-item hover:bg-slate-50">
+              <td class="py-4 px-5 font-extrabold text-slate-900">Romania &amp; Bulgaria</td>
+              <td class="py-4 px-5 font-bold text-[#0F4C81]">Arterial, Sheaths, IBP, 1-Step Drainage</td>
+              <td class="py-4 px-5 text-slate-700">SRATI 2027 (Sinaia, May 12â€“16), distributor bootcamps, ICU roundtables</td>
+            </tr>
+            <tr class="step-item bg-slate-50/70 hover:bg-slate-100/70">
+              <td class="py-4 px-5 font-extrabold text-slate-900">Slovenia &amp; Croatia</td>
+              <td class="py-4 px-5 font-bold text-[#0F4C81]">HC, MG350, Arterial, Sheaths</td>
+              <td class="py-4 px-5 text-slate-700">5th ICEOS 2027 (Zagreb, May 3â€“5) hemoperfusion &amp; renal ICU workshops</td>
+            </tr>
+            <tr class="step-item hover:bg-slate-50">
+              <td class="py-4 px-5 font-extrabold text-slate-900">Serbia &amp; Montenegro</td>
+              <td class="py-4 px-5 font-bold text-[#0F4C81]">12 Registered Lines (IBP, Foley, Drainage)</td>
+              <td class="py-4 px-5 text-slate-700">15th VAS Congress (Belgrade, Apr 15â€“17) + multi-SKU activation rebates</td>
+            </tr>
+            <tr class="step-item bg-slate-50/70 hover:bg-slate-100/70">
+              <td class="py-4 px-5 font-extrabold text-slate-900">N. Macedonia, Bosnia &amp; Albania</td>
+              <td class="py-4 px-5 font-bold text-[#0F4C81]">IBP, Arterial, MG Hemoperfusion</td>
+              <td class="py-4 px-5 text-slate-700">Regional VAS/ICEOS speaker delegation, tender workshops &amp; CVC+IBP trials</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 20: 2027 FORECAST & FIELD ACTION DRIVERS -->
+    <section class="slide flex-1 flex-col justify-center max-w-7xl mx-auto w-full px-5 sm:px-10 py-5 sm:py-6"
+             data-title="2027 Forecast & Closing"
+             data-section="19"
+             data-cn="2027å¹´åŠ¡å®žè¥æ”¶é¢„æµ‹ä¸Žæ ¸å¿ƒé©±åŠ¨æ‹†è§£ï¼šä¼Šæ¯”åˆ©äºšä¸Žå·´å°”å¹²å¤§åŒºå…¨å¹´æ€»ç›®æ ‡ä¸º1,100ä¸‡å…ƒäººæ°‘å¸ï¼ˆ160ä¸‡ç¾Žå…ƒï¼Œæ•´ä½“åŒæ¯”+5.5%ï¼‰ã€‚åœ¨å…¨é¢æ¶ˆåŒ–200ä¸‡å…ƒæ—§å“çº¿é€€å‡ºç¼ºå£çš„åŒæ—¶ï¼Œæ ¸å¿ƒä¸šåŠ¡å®žçŽ°+257ä¸‡å…ƒï¼ˆ+30.5%ï¼‰å®žè´¨å¢žé•¿â€”â€”å…¶ä¸­CVCä¸ŽIBPå¢žè‡³380ä¸‡å…ƒï¼ˆ+95ä¸‡å…ƒï¼‰ã€è¡€é€åŠMGçŒæµä¸ŽH2 LT/PICCå¢žè‡³418ä¸‡å…ƒï¼ˆ+70ä¸‡å…ƒï¼‰ã€åŠ¨è„‰å¯¼ç®¡ä¸Žå¯¼ç®¡éž˜è´¡çŒ®50ä¸‡å…ƒã€ä¸€æ­¥æ³•å¼•æµä¸Žæ³Œå°¿è¾“æ¶²è€—æå¢žè‡³252ä¸‡å…ƒï¼ˆ+42ä¸‡å…ƒï¼‰ï¼Œè·¯å¾„æ¸…æ™°ã€æ‰§è¡Œç¬ƒå®šã€‚">
+      <div class="mb-4">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#0F4C81] mb-1">Grounded 2027 Revenue Plan</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">2027 Forecast &amp; Field Action Drivers</h2>
+      </div>
+
+      <div class="overflow-x-auto bg-white border border-slate-200 rounded-2xl shadow-sm mb-5">
+        <table class="w-full text-left border-collapse min-w-[740px]">
+          <thead>
+            <tr class="bg-[#0F4C81] text-white">
+              <th class="py-2.5 px-4 text-xs sm:text-sm font-bold">Portfolio Line</th>
+              <th class="py-2.5 px-4 text-xs sm:text-sm font-bold text-right">2026 Base</th>
+              <th class="py-2.5 px-4 text-xs sm:text-sm font-bold text-right">2027 Delta</th>
+              <th class="py-2.5 px-4 text-xs sm:text-sm font-bold text-right">2027 Forecast</th>
+              <th class="py-2.5 px-4 text-xs sm:text-sm font-bold">Primary Field Action &amp; Timing</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+            <tr class="bg-slate-50/70">
+              <td class="py-2.5 px-4 font-semibold text-slate-600">Legacy Product Line Exit</td>
+              <td class="py-2.5 px-4 text-slate-600 text-right">Â¥2.00M</td>
+              <td class="py-2.5 px-4 font-bold text-slate-600 text-right">-Â¥2.00M</td>
+              <td class="py-2.5 px-4 font-bold text-slate-600 text-right">Â¥0.00M</td>
+              <td class="py-2.5 px-4 text-slate-600">Planned exit; requires +Â¥2.00M core replacement first</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-bold text-slate-900">CVC &amp; IBP Pressure Transducers</td>
+              <td class="py-2.5 px-4 text-slate-700 text-right">Â¥2.85M</td>
+              <td class="py-2.5 px-4 font-extrabold text-[#0F4C81] text-right">+Â¥0.95M</td>
+              <td class="py-2.5 px-4 font-extrabold text-slate-900 text-right">Â¥3.80M</td>
+              <td class="py-2.5 px-4 text-slate-700">Q1â€“Q4 Iberia tenders &amp; Romania/Bulgaria ICU expansion</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="py-2.5 px-4 font-bold text-slate-900">HC, MG Hemoperfusion &amp; H2 LT/PICC</td>
+              <td class="py-2.5 px-4 text-slate-700 text-right">Â¥3.48M</td>
+              <td class="py-2.5 px-4 font-extrabold text-[#0F4C81] text-right">+Â¥0.70M</td>
+              <td class="py-2.5 px-4 font-extrabold text-slate-900 text-right">Â¥4.18M</td>
+              <td class="py-2.5 px-4 text-slate-700">H1 LT HC/PICC field testing â†’ Q3â€“Q4 launch &amp; VAS/ICEOS</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-bold text-slate-900">Arterial Kits &amp; Introducer Sheaths</td>
+              <td class="py-2.5 px-4 text-slate-700 text-right">Â¥0.00M</td>
+              <td class="py-2.5 px-4 font-extrabold text-[#0F4C81] text-right">+Â¥0.50M</td>
+              <td class="py-2.5 px-4 font-extrabold text-slate-900 text-right">Â¥0.50M</td>
+              <td class="py-2.5 px-4 text-slate-700">H1 SEMICYUC, SERVEI &amp; SRATI trials â†’ H2 account ramp</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="py-2.5 px-4 font-bold text-slate-900">1-Step Drainage, Urology &amp; IV Access</td>
+              <td class="py-2.5 px-4 text-slate-700 text-right">Â¥2.10M</td>
+              <td class="py-2.5 px-4 font-extrabold text-[#0F4C81] text-right">+Â¥0.42M</td>
+              <td class="py-2.5 px-4 font-extrabold text-slate-900 text-right">Â¥2.52M</td>
+              <td class="py-2.5 px-4 text-slate-700">1-Step Drainage niche bids &amp; Balkan dormant SKU rebates</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="bg-slate-900 text-white font-extrabold text-xs sm:text-sm">
+              <td class="py-3 px-4">Total Iberia + Balkans</td>
+              <td class="py-3 px-4 text-right">Â¥10.43M</td>
+              <td class="py-3 px-4 text-[#38BDF8] text-right">+Â¥0.57M</td>
+              <td class="py-3 px-4 text-[#38BDF8] text-right">Â¥11.00M</td>
+              <td class="py-3 px-4">US$ 1.60M (+5.5% YoY; +Â¥2.57M / +30.5% core expansion)</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 21: THANK YOU & 2027 FORECAST COMMITMENT -->
+    <section class="slide flex-1 flex-col justify-between bg-[#0B192C] text-slate-100 relative overflow-hidden px-5 sm:px-12 py-8 sm:py-10"
+             data-title="Thank You â€¢ 2027 Commitment"
+             data-section="19"
+             data-cn="è¡·å¿ƒæ„Ÿè°¢å…¬å¸é¢†å¯¼ä¸Žå›¢é˜Ÿçš„ä¿¡ä»»ä¸Žæ”¯æŒï¼2027å¹´ï¼Œä¼Šæ¯”åˆ©äºšä¸Žå·´å°”å¹²å¤§åŒºå°†åšå®šè·µè¡Œâ€œèµ‹èƒ½ã€è£…å¤‡ã€æ‹“å±•â€è¡ŒåŠ¨çº²é¢†ï¼Œåˆ†é˜¶æ®µæŽ¨è¿›H1ä¸ŽQ3â€“Q4 EU MDRæ–°å“è½åœ°ï¼Œå…¨åŠ›è¾¾æˆ1,100ä¸‡å…ƒäººæ°‘å¸ï¼ˆ160ä¸‡ç¾Žå…ƒï¼‰å¹´åº¦æ€»ç›®æ ‡ï¼Œå®žçŽ°æ ¸å¿ƒä¸šåŠ¡+257ä¸‡å…ƒï¼ˆ+30.5%ï¼‰é«˜è´¨é‡å¢žé•¿ã€‚ä¸“æ³¨å“è´¨ï¼Œå°Šé‡ç”Ÿå‘½ï¼Œè°¢è°¢ï¼">
+      <svg class="absolute right-0 top-0 w-full max-w-2xl h-full opacity-20 pointer-events-none" viewBox="0 0 620 560" preserveAspectRatio="xMaxYMid slice">
+        <circle cx="430" cy="280" r="220" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="6 6" class="svg-pulse"/>
+        <circle cx="430" cy="280" r="145" fill="none" stroke="#0F4C81" stroke-width="2"/>
+        <line x1="180" y1="340" x2="410" y2="230" stroke="#38BDF8" stroke-width="1.5" class="svg-dash"/>
+        <line x1="215" y1="395" x2="460" y2="305" stroke="#38BDF8" stroke-width="1.5" class="svg-dash"/>
+        <circle cx="180" cy="340" r="6" fill="#38BDF8" class="svg-pulse"/>
+        <circle cx="410" cy="230" r="7" fill="#38BDF8" class="svg-pulse"/>
+      </svg>
+
+      <div class="relative z-10 max-w-6xl mx-auto w-full my-auto">
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <span class="w-10 h-1 bg-[#38BDF8] rounded-full"></span>
+          <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#38BDF8]">
+            Iberia &amp; Balkans â€¢ 2027 Commitment
+          </span>
+        </div>
+
+        <h2 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight">
+          Thank You <span class="text-[#38BDF8] font-cn">â€¢ è°¢è°¢</span>
+        </h2>
+
+        <p class="mt-3 text-xl sm:text-3xl font-extrabold text-slate-200 tracking-tight">
+          Enable. Equip. Expand. <span class="text-[#38BDF8] font-normal mx-1">|</span> Focus on Quality <span class="text-[#38BDF8]">â€¢</span> Respect for Life
+        </p>
+
+        <!-- 2027 Forecast Summary Cards -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <div class="step-item bg-[#132642]/90 border border-slate-700/80 rounded-2xl p-5 sm:p-6">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#38BDF8] mb-1">2027 Total Revenue Target</p>
+            <p class="text-3xl sm:text-4xl font-extrabold text-white">Â¥11.00M RMB</p>
+            <p class="text-sm text-slate-300 mt-1.5">US$ 1.60M â€¢ +5.5% YoY Net Growth</p>
+          </div>
+
+          <div class="step-item bg-[#132642]/90 border border-slate-700/80 rounded-2xl p-5 sm:p-6">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#38BDF8] mb-1">Core Portfolio Expansion</p>
+            <p class="text-3xl sm:text-4xl font-extrabold text-white">+Â¥2.57M (+30.5%)</p>
+            <p class="text-sm text-slate-300 mt-1.5">Covers -Â¥2.00M legacy exit + Â¥0.57M net gain</p>
+          </div>
+
+          <div class="step-item bg-[#132642]/90 border border-slate-700/80 rounded-2xl p-5 sm:p-6">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#38BDF8] mb-1">Phased EU MDR Execution</p>
+            <p class="text-3xl sm:text-4xl font-extrabold text-white">H1 â†’ Q3â€“Q4</p>
+            <p class="text-sm text-slate-300 mt-1.5">Arterial &amp; Sheaths H1 â€¢ LT HC &amp; PICC H2</p>
+          </div>
+        </div>
+
+        <!-- Executive Sign-Off & Punchline Badge -->
+        <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="font-bold text-white text-lg">AndrÃ© Ferreira</p>
+            <p class="text-slate-400 text-sm">Country Manager â€¢ Iberia &amp; Balkans â€¢ Baihe Medical</p>
+          </div>
+          <div class="px-5 py-2.5 rounded-full bg-slate-900 border border-[#38BDF8]/40 text-[#38BDF8] text-xs sm:text-sm font-extrabold tracking-widest self-start sm:self-auto">
+            FOCUS ON QUALITY â€¢ RESPECT FOR LIFE â€¢ è°¢è°¢
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       BOTTOM SEGMENTED PROGRESS BAR & AUTOMATIC SIMPLIFIED CHINESE RESUME
+       ======================================================================== -->
+  <footer class="shrink-0 bg-[#0B192C] text-slate-100 border-t border-slate-800 z-30">
+    <!-- Clickable 21-Segment Slide Progress Strip -->
+    <div id="segment-strip" class="h-1.5 bg-slate-900 cursor-pointer" style="display:grid;grid-template-columns:repeat(21,minmax(0,1fr));" title="Click any segment to jump to slide"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-start sm:items-center gap-3">
+      <span class="text-xs font-bold text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/30 px-2.5 py-0.5 rounded shrink-0 font-cn mt-0.5 sm:mt-0">
+        ç®€ä½“ä¸­æ–‡
+      </span>
+      <p id="cn-footer-text" class="text-xs sm:text-sm text-slate-200 font-cn leading-relaxed min-h-[22px]"></p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SLIDE OVERVIEW GRID MODAL (Shortcut: G or Click Page Counter)
+       ======================================================================== -->
+  <div id="grid-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md overflow-y-auto p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Slide Overview Grid">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-800 text-white">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-extrabold">21-Slide Deck Overview</h3>
+          <p class="text-xs sm:text-sm text-slate-400">Select any slide to jump directly â€¢ Press ESC or G to close</p>
+        </div>
+        <button id="close-grid-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-xmark"></i> Close
+        </button>
+      </div>
+      <div id="grid-cards" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Interactive Web Slides Controller
+     * - Full 21-slide navigation with page counters (01 / 21), clickable progress segments & overview grid
+     * - Progressive Step Reveal ("Step Reveal: ON/OFF", shortcut B) for controlled audience pacing
+     * - Automatic Simplified Chinese (ç®€ä½“ä¸­æ–‡) typewriter resume on every slide transition
+     * - Keyboard shortcuts (ArrowLeft, ArrowRight, Space, Home, End, B, G, L, F, Escape) + Touch Swipe
+     */
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentIdx = 0;
+      let stepMode = false;
+      let currentStep = 0;
+      let typeTimer = null;
+
+      // UI Elements
+      const headerSlideTitle = document.getElementById('header-slide-title');
+      const headerChapterBadge = document.getElementById('header-chapter-badge');
+      const chapterTriggerBtn = document.getElementById('chapter-trigger-btn');
+      const chapterChevron = document.getElementById('chapter-chevron');
+      const navExpandBtn = document.getElementById('nav-expand-btn');
+      const navExpandChevron = document.getElementById('nav-expand-chevron');
+      const navDrawer = document.getElementById('nav-drawer');
+      const mobileStepBtn = document.getElementById('mobile-step-btn');
+      const mobileStepLabel = document.getElementById('mobile-step-label');
+      const mobileGridBtn = document.getElementById('mobile-grid-btn');
+      const pageCounter = document.getElementById('page-counter');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const nextBtnLabel = document.getElementById('next-btn-label');
+      const homeBtn = document.getElementById('home-btn');
+      const stepToggleBtn = document.getElementById('step-toggle-btn');
+      const stepModeLabel = document.getElementById('step-mode-label');
+      const stepDots = document.getElementById('step-dots');
+      const laserBtn = document.getElementById('laser-btn');
+      const laserPointer = document.getElementById('laser-pointer');
+      const edgePrevZone = document.getElementById('edge-prev-zone');
+      const edgeNextZone = document.getElementById('edge-next-zone');
+      const edgePrevPill = document.getElementById('edge-prev-pill');
+      const edgeNextPill = document.getElementById('edge-next-pill');
+      const fullscreenBtn = document.getElementById('fullscreen-btn');
+      const segmentStrip = document.getElementById('segment-strip');
+      const cnFooterText = document.getElementById('cn-footer-text');
+      const counterBtn = document.getElementById('counter-btn');
+      const gridModal = document.getElementById('grid-modal');
+      const closeGridBtn = document.getElementById('close-grid-btn');
+      const gridCards = document.getElementById('grid-cards');
+      const sectionPills = Array.from(document.querySelectorAll('.section-pill'));
+      let laserEnabled = false;
+      let wheelCooldown = false;
+      let drawerOpen = false;
+
+      function setNavDrawer(open) {
+        drawerOpen = open;
+        if (navDrawer) navDrawer.classList.toggle('open', drawerOpen);
+        if (navExpandBtn) {
+          navExpandBtn.setAttribute('aria-expanded', String(drawerOpen));
+          navExpandBtn.classList.toggle('border-[#38BDF8]', drawerOpen);
+          navExpandBtn.classList.toggle('text-white', drawerOpen);
+        }
+        if (navExpandChevron) navExpandChevron.style.transform = drawerOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        if (chapterChevron) chapterChevron.style.transform = drawerOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+
+      function toggleNavDrawer() {
+        setNavDrawer(!drawerOpen);
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      // 1. Build 21-Segment Top Progress Strip in Footer
+      function buildSegmentStrip() {
+        segmentStrip.innerHTML = '';
+        for (let i = 0; i < totalSlides; i++) {
+          const seg = document.createElement('div');
+          seg.className = 'h-full transition-colors duration-200 border-r border-slate-950/60 hover:bg-[#38BDF8]/70';
+          seg.title = `Slide ${pad2(i + 1)}: ${slides[i].getAttribute('data-title') || ''}`;
+          seg.addEventListener('click', () => goToSlide(i));
+          segmentStrip.appendChild(seg);
+        }
+      }
+
+      function updateSegmentStrip() {
+        const segs = segmentStrip.children;
+        for (let i = 0; i < segs.length; i++) {
+          if (i < currentIdx) {
+            segs[i].style.backgroundColor = '#0F4C81';
+          } else if (i === currentIdx) {
+            segs[i].style.backgroundColor = '#38BDF8';
+          } else {
+            segs[i].style.backgroundColor = 'transparent';
+          }
+        }
+      }
+
+      // 2. Build Slide Overview Grid Modal
+      function buildOverviewGrid() {
+        gridCards.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+          const cn = slide.getAttribute('data-cn') || '';
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'text-left bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-[#38BDF8] rounded-xl p-4 transition-all flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-extrabold text-[#38BDF8]">SLIDE ${pad2(idx + 1)}</span>
+                ${idx === currentIdx ? '<span class="text-[10px] font-bold bg-[#38BDF8] text-slate-950 px-2 py-0.5 rounded">CURRENT</span>' : ''}
+              </div>
+              <p class="text-sm font-bold text-white leading-snug">${title}</p>
+            </div>
+            <p class="text-xs text-slate-400 font-cn line-clamp-2">${cn}</p>
+          `;
+          card.addEventListener('click', () => {
+            closeGridModal();
+            goToSlide(idx);
+          });
+          gridCards.appendChild(card);
+        });
+      }
+
+      function openGridModal() {
+        buildOverviewGrid();
+        gridModal.classList.remove('hidden');
+      }
+
+      function closeGridModal() {
+        gridModal.classList.add('hidden');
+      }
+
+      // 3. Animate Counters & Chart Bars inside the Active Slide
+      function triggerSlideVisuals(slide) {
+        slide.querySelectorAll('.count-up').forEach((el) => {
+          const target = parseFloat(el.getAttribute('data-target') || '0');
+          const prefix = el.getAttribute('data-prefix') || '';
+          const suffix = el.getAttribute('data-suffix') || '';
+          const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+          const duration = 950;
+          const startTime = performance.now();
+
+          function tick(now) {
+            const p = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = `${prefix}${(target * eased).toFixed(decimals)}${suffix}`;
+            if (p < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+            }
+          }
+          requestAnimationFrame(tick);
+        });
+
+        slide.querySelectorAll('.anim-bar').forEach((bar) => {
+          const w = bar.getAttribute('data-width');
+          const h = bar.getAttribute('data-height');
+          if (w) {
+            bar.style.width = '0%';
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => { bar.style.width = w; });
+            });
+          }
+          if (h) {
+            bar.style.height = '0px';
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => { bar.style.height = h; });
+            });
+          }
+        });
+      }
+
+      // 4. Automatic Simplified Chinese Typewriter in Footer
+      function playChineseSummary(slide) {
+        if (typeTimer) {
+          clearInterval(typeTimer);
+          typeTimer = null;
+        }
+        const text = slide.getAttribute('data-cn') || '';
+        cnFooterText.innerHTML = '';
+
+        const span = document.createElement('span');
+        const cursor = document.createElement('span');
+        cursor.className = 'cn-cursor';
+        cnFooterText.appendChild(span);
+        cnFooterText.appendChild(cursor);
+
+        let i = 0;
+        typeTimer = setInterval(() => {
+          if (i < text.length) {
+            span.textContent += text.charAt(i);
+            i++;
+          } else {
+            clearInterval(typeTimer);
+            typeTimer = null;
+            setTimeout(() => {
+              if (cursor.parentNode) cursor.remove();
+            }, 1000);
+          }
+        }, 18);
+      }
+
+      // 5. Progressive Audience Reveal Control
+      function applyStepState() {
+        const activeSlide = slides[currentIdx];
+        const items = Array.from(activeSlide.querySelectorAll('.step-item'));
+        document.body.classList.toggle('step-mode-on', stepMode);
+
+        if (!stepMode || items.length <= 1) {
+          items.forEach((item) => item.classList.remove('step-hidden'));
+          stepDots.classList.add('hidden');
+          stepDots.classList.remove('flex');
+          nextBtnLabel.textContent = currentIdx === totalSlides - 1 ? 'Done' : 'Next';
+          return;
+        }
+
+        items.forEach((item, idx) => {
+          item.classList.toggle('step-hidden', idx > currentStep);
+        });
+
+        // Render Step Progress Dots
+        stepDots.classList.remove('hidden');
+        stepDots.classList.add('flex');
+        stepDots.innerHTML = '';
+        items.forEach((_, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = `w-2 h-2 rounded-full transition-colors ${idx <= currentStep ? 'bg-[#38BDF8]' : 'bg-slate-600'}`;
+          dot.title = `Reveal point ${idx + 1} of ${items.length}`;
+          dot.addEventListener('click', () => {
+            currentStep = idx;
+            applyStepState();
+          });
+          stepDots.appendChild(dot);
+        });
+
+        if (currentStep < items.length - 1) {
+          nextBtnLabel.textContent = `Reveal (${currentStep + 1}/${items.length})`;
+        } else {
+          nextBtnLabel.textContent = currentIdx === totalSlides - 1 ? 'Done' : 'Next';
+        }
+      }
+
+      function toggleStepMode() {
+        stepMode = !stepMode;
+        const stateText = stepMode ? 'ON' : 'OFF';
+        const stateClass = stepMode ? 'text-[#38BDF8]' : 'text-slate-400';
+        stepModeLabel.textContent = stateText;
+        stepModeLabel.className = stateClass;
+        if (mobileStepLabel) {
+          mobileStepLabel.textContent = stateText;
+          mobileStepLabel.className = stateClass;
+        }
+        currentStep = 0;
+        applyStepState();
+      }
+
+      // 6. Core Slide Transition Handler
+      function goToSlide(index, startAtLastStep = false) {
+        const clamped = Math.max(0, Math.min(totalSlides - 1, index));
+        slides.forEach((s, i) => {
+          s.classList.toggle('active', i === clamped);
+        });
+        currentIdx = clamped;
+
+        const activeSlide = slides[currentIdx];
+        const items = activeSlide.querySelectorAll('.step-item');
+        currentStep = startAtLastStep && items.length > 0 ? items.length - 1 : 0;
+
+        // Update Header Title, Page Counter & Active Section Pill
+        headerSlideTitle.textContent = activeSlide.getAttribute('data-title') || '';
+        pageCounter.textContent = `${pad2(currentIdx + 1)} / ${pad2(totalSlides)}`;
+        prevBtn.disabled = currentIdx === 0 && (!stepMode || currentStep === 0);
+
+        const activeSection = activeSlide.getAttribute('data-section');
+        sectionPills.forEach((pill) => {
+          const isMatch = pill.getAttribute('data-jump') === activeSection;
+          pill.classList.toggle('active', isMatch);
+          if (isMatch && headerChapterBadge) {
+            headerChapterBadge.textContent = pill.getAttribute('data-chapter-name') || 'Overview';
+          }
+        });
+
+        updateSegmentStrip();
+        applyStepState();
+        triggerSlideVisuals(activeSlide);
+        playChineseSummary(activeSlide);
+
+        // Scroll stage back to top on mobile
+        const stage = document.getElementById('slides-stage');
+        if (stage) stage.scrollTop = 0;
+      }
+
+      function handleNext() {
+        const items = slides[currentIdx].querySelectorAll('.step-item');
+        if (stepMode && items.length > 1 && currentStep < items.length - 1) {
+          currentStep++;
+          applyStepState();
+          prevBtn.disabled = false;
+          return;
+        }
+        if (currentIdx < totalSlides - 1) {
+          goToSlide(currentIdx + 1, false);
+        }
+      }
+
+      function handlePrev() {
+        const items = slides[currentIdx].querySelectorAll('.step-item');
+        if (stepMode && items.length > 1 && currentStep > 0) {
+          currentStep--;
+          applyStepState();
+          prevBtn.disabled = currentIdx === 0 && currentStep === 0;
+          return;
+        }
+        if (currentIdx > 0) {
+          goToSlide(currentIdx - 1, true);
+        }
+      }
+
+      // 7. Interactive Table Filters (Slides 6 & 15)
+      function setupTableFilters() {
+        const unitsButtons = document.querySelectorAll('#units-filter-bar .filter-pill');
+        const unitsRows = document.querySelectorAll('#net-units-table tbody tr[data-cat]');
+        unitsButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            unitsButtons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.getAttribute('data-filter');
+            unitsRows.forEach((row) => {
+              row.style.display = filter === 'all' || row.getAttribute('data-cat') === filter ? '' : 'none';
+            });
+          });
+        });
+
+        const congressButtons = document.querySelectorAll('#congress-filter-bar .filter-pill');
+        const congressRows = document.querySelectorAll('#congress-table tbody tr[data-region]');
+        congressButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            congressButtons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            const region = btn.getAttribute('data-region');
+            congressRows.forEach((row) => {
+              const r = row.getAttribute('data-region');
+              row.style.display = region === 'all' || r === region || r === 'both' ? '' : 'none';
+            });
+          });
+        });
+      }
+
+      // 8. Event Listeners: Buttons, Keyboard, Fullscreen & Touch Swipe
+      prevBtn.addEventListener('click', handlePrev);
+      nextBtn.addEventListener('click', handleNext);
+      homeBtn.addEventListener('click', () => goToSlide(0));
+      stepToggleBtn.addEventListener('click', toggleStepMode);
+      if (navExpandBtn) navExpandBtn.addEventListener('click', toggleNavDrawer);
+      if (chapterTriggerBtn) chapterTriggerBtn.addEventListener('click', toggleNavDrawer);
+      if (mobileStepBtn) mobileStepBtn.addEventListener('click', toggleStepMode);
+      if (mobileGridBtn) {
+        mobileGridBtn.addEventListener('click', () => {
+          setNavDrawer(false);
+          openGridModal();
+        });
+      }
+      counterBtn.addEventListener('click', openGridModal);
+      closeGridBtn.addEventListener('click', closeGridModal);
+
+      gridModal.addEventListener('click', (e) => {
+        if (e.target === gridModal) closeGridModal();
+      });
+
+      sectionPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const targetIdx = parseInt(pill.getAttribute('data-jump') || '0', 10);
+          goToSlide(targetIdx);
+          setNavDrawer(false);
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (drawerOpen && !e.target.closest('header')) {
+          setNavDrawer(false);
+        }
+      });
+
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!gridModal.classList.contains('hidden')) {
+          if (e.key === 'Escape' || e.key.toLowerCase() === 'g') {
+            e.preventDefault();
+            closeGridModal();
+          }
+          return;
+        }
+
+        if (e.key === 'Escape' && drawerOpen) {
+          e.preventDefault();
+          setNavDrawer(false);
+          return;
+        }
+
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+          e.preventDefault();
+          handleNext();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          handlePrev();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(totalSlides - 1);
+        } else if (e.key.toLowerCase() === 'b') {
+          e.preventDefault();
+          toggleStepMode();
+        } else if (e.key.toLowerCase() === 'm') {
+          e.preventDefault();
+          toggleNavDrawer();
+        } else if (e.key.toLowerCase() === 'g') {
+          e.preventDefault();
+          openGridModal();
+        } else if (e.key.toLowerCase() === 'l') {
+          e.preventDefault();
+          toggleLaserPointer();
+        } else if (e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          fullscreenBtn.click();
+        }
+      });
+
+      // Cursor-Proximity Edge Detection, Mouse Wheel & Laser Pointer
+      function toggleLaserPointer() {
+        laserEnabled = !laserEnabled;
+        document.body.classList.toggle('laser-active', laserEnabled);
+        if (laserPointer) laserPointer.style.display = laserEnabled ? 'block' : 'none';
+        if (laserBtn) {
+          laserBtn.classList.toggle('border-red-400', laserEnabled);
+          laserBtn.classList.toggle('text-red-400', laserEnabled);
+        }
+      }
+
+      if (laserBtn) {
+        laserBtn.addEventListener('click', toggleLaserPointer);
+      }
+
+      document.addEventListener('mousemove', (e) => {
+        if (laserEnabled && laserPointer) {
+          laserPointer.style.left = `${e.clientX}px`;
+          laserPointer.style.top = `${e.clientY}px`;
+        }
+
+        if (!gridModal.classList.contains('hidden')) {
+          if (edgePrevZone) edgePrevZone.classList.remove('visible');
+          if (edgeNextZone) edgeNextZone.classList.remove('visible');
+          return;
+        }
+
+        const edgeThreshold = 76;
+        const items = slides[currentIdx].querySelectorAll('.step-item');
+        const hasMoreSteps = stepMode && items.length > 1 && currentStep < items.length - 1;
+        const hasPrevSteps = stepMode && items.length > 1 && currentStep > 0;
+        const nearLeft = e.clientX <= edgeThreshold && (currentIdx > 0 || hasPrevSteps);
+        const nearRight = e.clientX >= window.innerWidth - edgeThreshold && (currentIdx < totalSlides - 1 || hasMoreSteps);
+
+        if (edgePrevZone) edgePrevZone.classList.toggle('visible', nearLeft);
+        if (edgeNextZone) edgeNextZone.classList.toggle('visible', nearRight);
+
+        if (nearLeft && edgePrevPill) {
+          edgePrevPill.style.top = `${e.clientY}px`;
+        }
+        if (nearRight && edgeNextPill) {
+          edgeNextPill.style.top = `${e.clientY}px`;
+        }
+      }, { passive: true });
+
+      if (edgePrevZone) edgePrevZone.addEventListener('click', handlePrev);
+      if (edgeNextZone) edgeNextZone.addEventListener('click', handleNext);
+
+      const stage = document.getElementById('slides-stage');
+      stage.addEventListener('wheel', (e) => {
+        if (!gridModal.classList.contains('hidden') || wheelCooldown) return;
+        // Ignore wheel events inside horizontally scrollable tables
+        if (e.target && e.target.closest('.overflow-x-auto')) return;
+        // On desktop fixed stage, map deliberate wheel/trackpad gestures to slide navigation
+        const isDesktopFixed = window.innerWidth >= 1024;
+        const dominantDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (isDesktopFixed ? e.deltaY : 0);
+
+        if (Math.abs(dominantDelta) > 28) {
+          wheelCooldown = true;
+          if (dominantDelta > 0) handleNext();
+          else handlePrev();
+          setTimeout(() => { wheelCooldown = false; }, 480);
+        }
+      }, { passive: true });
+
+      // Touch Swipe Support for Mobile & Tablet Presenting
+      let touchStartX = 0;
+      let touchStartY = 0;
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        const dy = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) handleNext();
+          else handlePrev();
+        }
+      }, { passive: true });
+
+      function initDeck() {
+        buildSegmentStrip();
+        setupTableFilters();
+        goToSlide(0);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initDeck);
+      } else {
+        initDeck();
+      }
+    })();
+  </script>
+</body>
+</html>
